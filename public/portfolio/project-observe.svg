@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+  <rect width="1100" height="760" fill="#08090a"/>
+  <defs>
+    <radialGradient id="r" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#8fc7d8" stop-opacity=".2"/><stop offset="1" stop-color="#8fc7d8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1100" height="760" fill="url(#r)"/>
+  <g fill="none" stroke="#f4efe6" stroke-opacity=".18">
+    <circle cx="550" cy="380" r="260"/>
+    <circle cx="550" cy="380" r="176"/>
+    <circle cx="550" cy="380" r="92"/>
+    <path d="M550 120v520M290 380h520M366 196l368 368M734 196 366 564"/>
+  </g>
+  <g fill="#d6b16e">
+    <circle cx="550" cy="120" r="8"/>
+    <circle cx="810" cy="380" r="8"/>
+    <circle cx="550" cy="640" r="8"/>
+    <circle cx="290" cy="380" r="8"/>
+    <circle cx="734" cy="196" r="8"/>
+    <circle cx="366" cy="564" r="8"/>
+  </g>
+  <g fill="#f4efe6" font-family="Avenir Next, sans-serif" font-size="24" font-weight="700">
+    <text x="502" y="104">Metrics</text>
+    <text x="834" y="388">Logs</text>
+    <text x="514" y="688">Trace</text>
+    <text x="184" y="388">State</text>
+  </g>
+  <text x="70" y="690" fill="#8fc7d8" font-family="Avenir Next, sans-serif" font-size="22" letter-spacing="5">OBSERVABILITY EVIDENCE MAP</text>
+</svg>

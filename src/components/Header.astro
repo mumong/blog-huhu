@@ -1,0 +1,278 @@
+---
+import IconX from "@/assets/icons/IconX.svg";
+import IconMoon from "@/assets/icons/IconMoon.svg";
+import IconSearch from "@/assets/icons/IconSearch.svg";
+import IconArchive from "@/assets/icons/IconArchive.svg";
+import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
+import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
+import LinkButton from "./LinkButton.astro";
+import { SITE } from "@/config";
+
+const { pathname } = Astro.url;
+
+// Remove trailing slash from current pathname if exists
+const currentPath =
+  pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
+
+const normalizePath = (path: string) =>
+  path.endsWith("/") && path !== "/" ? path.slice(0, -1) : path;
+
+const isActive = (path: string) => {
+  const normalizedPath = normalizePath(path);
+  return (
+    currentPath === normalizedPath ||
+    currentPath.startsWith(`${normalizedPath}/`)
+  );
+};
+
+const isEnglish = currentPath === "/en" || currentPath.startsWith("/en/");
+const prefix = isEnglish ? "/en" : "";
+const labels = isEnglish
+  ? {
+      posts: "Posts",
+      tags: "Topics",
+      about: "About",
+      resume: "Resume",
+      archives: "Archives",
+      search: "Search",
+      language: "中文",
+    }
+  : {
+      posts: "文章",
+      tags: "标签",
+      about: "关于",
+      resume: "简历",
+      archives: "Archives",
+      search: "Search",
+      language: "EN",
+    };
+
+function toEnglishPath(path: string) {
+  const normalized = normalizePath(path);
+  if (normalized === "/") return "/en/";
+  if (normalized === "/posts") return "/en/posts/";
+  if (normalized.startsWith("/posts/")) return `/en${normalized}/`;
+  if (normalized === "/tags") return "/en/tags/";
+  if (normalized.startsWith("/tags/")) {
+    const [, , tag] = normalized.split("/");
+    return tag ? `/en/tags/${tag}/` : "/en/tags/";
+  }
+  if (normalized === "/about") return "/en/about/";
+  if (normalized === "/resume" || normalized === "/resume/index.html") {
+    return "/resume/index.html?lang=en";
+  }
+  if (normalized === "/archives") return "/en/archives/";
+  if (normalized === "/search") return "/en/search/";
+  return "/en/";
+}
+
+function toChinesePath(path: string) {
+  const normalized = normalizePath(path);
+  if (normalized === "/en") return "/";
+  if (normalized === "/en/posts") return "/posts/";
+  if (normalized.startsWith("/en/posts/")) {
+    return `${normalized.replace(/^\/en/, "")}/`;
+  }
+  if (normalized === "/en/tags") return "/tags/";
+  if (normalized.startsWith("/en/tags/")) {
+    return `${normalized.replace(/^\/en/, "")}/`;
+  }
+  if (normalized === "/en/about") return "/about/";
+  if (normalized === "/en/resume") return "/resume/index.html";
+  if (normalized === "/en/archives") return "/archives/";
+  if (normalized === "/en/search") return "/search/";
+  return "/";
+}
+
+const languageHref = isEnglish ? toChinesePath(pathname) : toEnglishPath(pathname);
+const homeHref = isEnglish ? "/en/" : "/";
+const postsHref = `${prefix}/posts/`;
+const tagsHref = `${prefix}/tags/`;
+const aboutHref = `${prefix}/about/`;
+const resumeHref = isEnglish
+  ? "/resume/index.html?lang=en"
+  : "/resume/index.html";
+const archivesHref = `${prefix}/archives/`;
+const searchHref = `${prefix}/search/`;
+const activeBase = (path: string) => (isEnglish ? `/en${path}` : path);
+---
+
+<a
+  id="skip-to-content"
+  href="#main-content"
+  class="absolute start-16 -top-full z-50 bg-background px-3 py-2 text-accent backdrop-blur-lg transition-all focus:top-4"
+>
+  Skip to content
+</a>
+
+<header
+  class="app-layout flex flex-col items-center justify-between sm:flex-row"
+>
+  <div
+    id="top-nav-wrap"
+    class:list={[
+      "py-4 sm:py-6",
+      "border-b border-border",
+      "relative w-full bg-background",
+      "flex items-baseline justify-between sm:items-center",
+    ]}
+  >
+    <a
+      href={homeHref}
+      data-astro-prefetch="viewport"
+      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+    >
+      {SITE.title}
+    </a>
+    <nav
+      id="nav-menu"
+      class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"
+    >
+      <button
+        id="menu-btn"
+        class="focus-outline self-end p-2 sm:hidden"
+        aria-label="Open Menu"
+        aria-expanded="false"
+        aria-controls="menu-items"
+      >
+        <IconX id="close-icon" class="hidden" />
+        <IconMenuDeep id="menu-icon" />
+      </button>
+      <ul
+        id="menu-items"
+        class:list={[
+          "mt-4 grid w-44 grid-cols-2 place-content-center gap-2",
+          "[&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium [&>li>a]:hover:text-accent sm:[&>li>a]:px-2 sm:[&>li>a]:py-1",
+          "hidden",
+          "sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0",
+        ]}
+      >
+        <li class="col-span-2">
+          <a
+            href={postsHref}
+            data-astro-prefetch="viewport"
+            class:list={{ "active-nav": isActive(activeBase("/posts")) }}
+          >
+            {labels.posts}
+          </a>
+        </li>
+        <li class="col-span-2">
+          <a
+            href={tagsHref}
+            data-astro-prefetch="viewport"
+            class:list={{ "active-nav": isActive(activeBase("/tags")) }}
+          >
+            {labels.tags}
+          </a>
+        </li>
+        <li class="col-span-2">
+          <a
+            href={aboutHref}
+            data-astro-prefetch="viewport"
+            class:list={{ "active-nav": isActive(activeBase("/about")) }}
+          >
+            {labels.about}
+          </a>
+        </li>
+        <li class="col-span-2">
+          <a
+            href={resumeHref}
+            data-astro-prefetch="viewport"
+            class:list={{ "active-nav": isActive(activeBase("/resume")) }}
+          >
+            {labels.resume}
+          </a>
+        </li>
+        {
+          SITE.showArchives && (
+            <li class="col-span-2">
+              <LinkButton
+                href={archivesHref}
+                data-astro-prefetch="viewport"
+                class:list={[
+                  "focus-outline flex justify-center p-3 sm:p-1",
+                  {
+                    "active-nav [&>svg]:stroke-accent": isActive(activeBase("/archives")),
+                  },
+                ]}
+                title={labels.archives}
+                aria-label="archives"
+              >
+                <IconArchive class="hidden sm:inline-block" />
+                <span class="sm:sr-only">{labels.archives}</span>
+              </LinkButton>
+            </li>
+          )
+        }
+        <li class="col-span-1 flex items-center justify-center">
+          <LinkButton
+            href={searchHref}
+            data-astro-prefetch="viewport"
+            class:list={[
+              "focus-outline flex p-3 sm:p-1",
+              { "[&>svg]:stroke-accent": isActive(activeBase("/search")) },
+            ]}
+            title={labels.search}
+            aria-label="search"
+          >
+            <IconSearch />
+            <span class="sr-only">{labels.search}</span>
+          </LinkButton>
+        </li>
+        <li class="col-span-1 flex items-center justify-center">
+          <a
+            href={languageHref}
+            data-astro-prefetch="viewport"
+            class="focus-outline inline-flex min-w-12 justify-center rounded border border-border px-2 py-2 text-sm font-semibold hover:text-accent sm:min-w-9 sm:py-1"
+            aria-label={isEnglish ? "Switch to Chinese" : "Switch to English"}
+          >
+            {labels.language}
+          </a>
+        </li>
+        {
+          SITE.lightAndDarkMode && (
+            <li class="col-span-1 flex items-center justify-center">
+              <button
+                id="theme-btn"
+                class="focus-outline relative size-12 p-4 sm:size-8 hover:[&>svg]:stroke-accent"
+                title="Toggles light & dark"
+                aria-label="auto"
+                aria-live="polite"
+              >
+                <IconMoon class="absolute top-[50%] left-[50%] -translate-[50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+                <IconSunHigh class="absolute top-[50%] left-[50%] -translate-[50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+              </button>
+            </li>
+          )
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  function toggleNav() {
+    const menuBtn = document.querySelector("#menu-btn");
+    const menuItems = document.querySelector("#menu-items");
+    const menuIcon = document.querySelector("#menu-icon");
+    const closeIcon = document.querySelector("#close-icon");
+
+    if (!menuBtn || !menuItems || !menuIcon || !closeIcon) return;
+
+    menuBtn.addEventListener("click", () => {
+      const openMenu = menuBtn.getAttribute("aria-expanded") === "true";
+
+      menuBtn.setAttribute("aria-expanded", openMenu ? "false" : "true");
+      menuBtn.setAttribute("aria-label", openMenu ? "Open Menu" : "Close Menu");
+
+      menuItems.classList.toggle("hidden");
+      menuIcon.classList.toggle("hidden");
+      closeIcon.classList.toggle("hidden");
+    });
+  }
+
+  toggleNav();
+
+  // Runs on view transitions navigation
+  document.addEventListener("astro:after-swap", toggleNav);
+</script>

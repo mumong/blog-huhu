@@ -1,0 +1,391 @@
+---
+interface Props {
+  particleCount?: number;
+  particleSpread?: number;
+  speed?: number;
+  particleColors?: string[];
+  moveParticlesOnHover?: boolean;
+  particleHoverFactor?: number;
+  alphaParticles?: boolean;
+  particleBaseSize?: number;
+  sizeRandomness?: number;
+  cameraDistance?: number;
+  disableRotation?: boolean;
+  pixelRatio?: number;
+  maxFps?: number;
+  adaptivePerformance?: boolean;
+  className?: string;
+}
+
+const {
+  particleCount = 320,
+  particleSpread = 11,
+  speed = 0.16,
+  particleColors = ["#f7efe2", "#d8f7ff", "#d4af6a"],
+  moveParticlesOnHover = true,
+  particleHoverFactor = 0.55,
+  alphaParticles = true,
+  particleBaseSize = 132,
+  sizeRandomness = 0.85,
+  cameraDistance = 20,
+  disableRotation = false,
+  pixelRatio = 1,
+  maxFps,
+  adaptivePerformance = true,
+  className = "",
+} = Astro.props;
+
+const config = {
+  particleCount,
+  particleSpread,
+  speed,
+  particleColors,
+  moveParticlesOnHover,
+  particleHoverFactor,
+  alphaParticles,
+  particleBaseSize,
+  sizeRandomness,
+  cameraDistance,
+  disableRotation,
+  pixelRatio,
+  maxFps,
+  adaptivePerformance,
+};
+---
+
+<div class:list={["particles-bg-container", className]} data-particles-bg data-particles-bg-config={JSON.stringify(config)}></div>
+
+<script>
+  import { Camera, Geometry, Mesh, Program, Renderer } from "ogl";
+
+  const vertex = `
+attribute vec3 position;
+attribute vec4 random;
+attribute vec3 color;
+
+uniform mat4 modelMatrix;
+uniform mat4 viewMatrix;
+uniform mat4 projectionMatrix;
+uniform float uTime;
+uniform float uSpread;
+uniform float uBaseSize;
+uniform float uSizeRandomness;
+
+varying vec4 vRandom;
+varying vec3 vColor;
+
+void main() {
+  vRandom = random;
+  vColor = color;
+
+  vec3 pos = position * uSpread;
+  pos.z *= 10.0;
+
+  vec4 mPos = modelMatrix * vec4(pos, 1.0);
+  float t = uTime;
+  mPos.x += sin(t * random.z + 6.28 * random.w) * mix(0.1, 1.5, random.x);
+  mPos.y += sin(t * random.y + 6.28 * random.x) * mix(0.1, 1.5, random.w);
+  mPos.z += sin(t * random.w + 6.28 * random.y) * mix(0.1, 1.5, random.z);
+
+  vec4 mvPos = viewMatrix * mPos;
+
+  if (uSizeRandomness == 0.0) {
+    gl_PointSize = uBaseSize;
+  } else {
+    gl_PointSize = (uBaseSize * (1.0 + uSizeRandomness * (random.x - 0.5))) / length(mvPos.xyz);
+  }
+
+  gl_Position = projectionMatrix * mvPos;
+}
+`;
+
+  const fragment = `
+precision highp float;
+
+uniform float uTime;
+uniform float uAlphaParticles;
+varying vec4 vRandom;
+varying vec3 vColor;
+
+void main() {
+  vec2 uv = gl_PointCoord.xy;
+  float d = length(uv - vec2(0.5));
+
+  if (uAlphaParticles < 0.5) {
+    if (d > 0.5) discard;
+    gl_FragColor = vec4(vColor + 0.14 * sin(uv.yxx + uTime + vRandom.y * 6.28), 1.0);
+  } else {
+    float circle = smoothstep(0.5, 0.34, d) * 0.72;
+    gl_FragColor = vec4(vColor + 0.12 * sin(uv.yxx + uTime + vRandom.y * 6.28), circle);
+  }
+}
+`;
+
+  const hexToRgb = (hex: string) => {
+    let value = hex.replace(/^#/, "");
+    if (value.length === 3) {
+      value = value
+        .split("")
+        .map((char) => char + char)
+        .join("");
+    }
+    const int = Number.parseInt(value, 16);
+    return [((int >> 16) & 255) / 255, ((int >> 8) & 255) / 255, (int & 255) / 255];
+  };
+
+  const readConfig = (container: HTMLElement) => {
+    try {
+      return JSON.parse(container.dataset.particlesBgConfig || "{}");
+    } catch {
+      return {};
+    }
+  };
+
+  const getPerformanceProfile = (adaptivePerformance: boolean) => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const saveData = Boolean(connection?.saveData);
+    const reduced = adaptivePerformance && saveData;
+    const staticFallback = adaptivePerformance && saveData;
+
+    return { reduced, staticFallback };
+  };
+
+  const initParticles = (container: HTMLElement) => {
+    if (container.dataset.particlesReady === "true") return;
+    container.dataset.particlesReady = "true";
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      container.dataset.particlesReduced = "true";
+      return;
+    }
+
+    const config = {
+      particleCount: 320,
+      particleSpread: 11,
+      speed: 0.16,
+      particleColors: ["#f7efe2", "#d8f7ff", "#d4af6a"],
+      moveParticlesOnHover: true,
+      particleHoverFactor: 0.55,
+      alphaParticles: true,
+      particleBaseSize: 132,
+      sizeRandomness: 0.85,
+      cameraDistance: 20,
+      disableRotation: false,
+      pixelRatio: 1,
+      maxFps: undefined,
+      adaptivePerformance: true,
+      ...readConfig(container),
+    };
+
+    const performanceProfile = getPerformanceProfile(Boolean(config.adaptivePerformance));
+    if (performanceProfile.staticFallback) {
+      container.dataset.particlesReduced = "performance";
+      return;
+    }
+
+    const particleCount = Math.min(config.particleCount, performanceProfile.reduced ? 160 : 360);
+    const speed = performanceProfile.reduced ? Math.min(config.speed, 0.18) : Math.min(config.speed, 0.28);
+    const pixelRatioCap = performanceProfile.reduced
+      ? Math.min(config.pixelRatio || 1, 1)
+      : Math.min(config.pixelRatio || 1, 1.35);
+    const frameInterval =
+      typeof config.maxFps === "number" && config.maxFps > 0
+        ? 1000 / Math.max(12, config.maxFps)
+        : 0;
+    const hoverEnabled =
+      Boolean(config.moveParticlesOnHover) &&
+      !performanceProfile.reduced &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    let animationFrame = 0;
+    let isVisible = true;
+    let pageVisible = !document.hidden;
+    let lastTime = performance.now();
+    let lastRenderTime = 0;
+    let elapsed = 0;
+
+    const mouse = { x: 0, y: 0 };
+    let renderer: Renderer | null = null;
+
+    try {
+      renderer = new Renderer({
+        dpr: Math.min(window.devicePixelRatio || 1, pixelRatioCap),
+        depth: false,
+        alpha: true,
+      });
+      const gl = renderer.gl;
+      gl.clearColor(0, 0, 0, 0);
+      container.appendChild(gl.canvas);
+
+      const camera = new Camera(gl, { fov: 15 });
+      camera.position.set(0, 0, config.cameraDistance);
+
+      const resize = () => {
+        const width = Math.max(1, container.clientWidth);
+        const height = Math.max(1, container.clientHeight);
+        renderer?.setSize(width, height);
+        camera.perspective({ aspect: gl.canvas.width / gl.canvas.height });
+      };
+
+      const colors = config.particleColors?.length ? config.particleColors : ["#ffffff"];
+      const positions = new Float32Array(particleCount * 3);
+      const randoms = new Float32Array(particleCount * 4);
+      const colorValues = new Float32Array(particleCount * 3);
+
+      for (let index = 0; index < particleCount; index++) {
+        let x = 0;
+        let y = 0;
+        let z = 0;
+        let len = 0;
+        do {
+          x = Math.random() * 2 - 1;
+          y = Math.random() * 2 - 1;
+          z = Math.random() * 2 - 1;
+          len = x * x + y * y + z * z;
+        } while (len > 1 || len === 0);
+
+        const radius = Math.cbrt(Math.random());
+        positions.set([x * radius, y * radius, z * radius], index * 3);
+        randoms.set([Math.random(), Math.random(), Math.random(), Math.random()], index * 4);
+        colorValues.set(hexToRgb(colors[Math.floor(Math.random() * colors.length)]), index * 3);
+      }
+
+      const geometry = new Geometry(gl, {
+        position: { size: 3, data: positions },
+        random: { size: 4, data: randoms },
+        color: { size: 3, data: colorValues },
+      });
+
+      const program = new Program(gl, {
+        vertex,
+        fragment,
+        uniforms: {
+          uTime: { value: 0 },
+          uSpread: { value: config.particleSpread },
+          uBaseSize: { value: config.particleBaseSize * Math.min(window.devicePixelRatio || 1, pixelRatioCap) },
+          uSizeRandomness: { value: config.sizeRandomness },
+          uAlphaParticles: { value: config.alphaParticles ? 1 : 0 },
+        },
+        transparent: true,
+        depthTest: false,
+      });
+
+      const particles = new Mesh(gl, { mode: gl.POINTS, geometry, program });
+
+      const onMouseMove = (event: MouseEvent) => {
+        if (!hoverEnabled) return;
+        const rect = container.getBoundingClientRect();
+        mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+      };
+
+      const resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(container);
+
+      const visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = Boolean(entry?.isIntersecting);
+        },
+        { threshold: 0 }
+      );
+      visibilityObserver.observe(container);
+
+      resize();
+      if (hoverEnabled) window.addEventListener("pointermove", onMouseMove, { passive: true });
+
+      const onVisibilityChange = () => {
+        pageVisible = !document.hidden;
+        lastTime = performance.now();
+      };
+      document.addEventListener("visibilitychange", onVisibilityChange);
+
+      const update = (time: number) => {
+        animationFrame = window.requestAnimationFrame(update);
+        if (!renderer || !isVisible || !pageVisible) {
+          lastTime = time;
+          return;
+        }
+        if (frameInterval > 0 && time - lastRenderTime < frameInterval) return;
+        lastRenderTime = time;
+        const delta = time - lastTime;
+        lastTime = time;
+        elapsed += delta * speed;
+
+        program.uniforms.uTime.value = elapsed * 0.001;
+        particles.position.x = hoverEnabled ? -mouse.x * config.particleHoverFactor : 0;
+        particles.position.y = hoverEnabled ? -mouse.y * config.particleHoverFactor : 0;
+
+        if (!config.disableRotation) {
+          particles.rotation.x = Math.sin(elapsed * 0.0002) * 0.1;
+          particles.rotation.y = Math.cos(elapsed * 0.0005) * 0.15;
+          particles.rotation.z += 0.01 * speed;
+        }
+
+        renderer.render({ scene: particles, camera });
+      };
+      update(performance.now());
+
+      container.addEventListener(
+        "particles-bg:destroy",
+        () => {
+          window.cancelAnimationFrame(animationFrame);
+          resizeObserver.disconnect();
+          visibilityObserver.disconnect();
+          window.removeEventListener("pointermove", onMouseMove);
+          document.removeEventListener("visibilitychange", onVisibilityChange);
+          if (container.contains(gl.canvas)) container.removeChild(gl.canvas);
+          container.dataset.particlesReady = "false";
+        },
+        { once: true }
+      );
+    } catch (error) {
+      container.dataset.particlesError = "true";
+      console.warn("[ParticlesBackground] failed to initialize.", error);
+    }
+  };
+
+  const initAllParticles = () => {
+    document.querySelectorAll("[data-particles-bg]").forEach((container) => {
+      if (container instanceof HTMLElement) initParticles(container);
+    });
+  };
+
+  initAllParticles();
+  document.addEventListener("astro:page-load", initAllParticles);
+</script>
+
+<style>
+  .particles-bg-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .particles-bg-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .particles-bg-container[data-particles-reduced]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 22% 28%, rgb(247 239 226 / 24%) 0 2px, transparent 3px),
+      radial-gradient(circle at 62% 18%, rgb(216 247 255 / 22%) 0 2px, transparent 3px),
+      radial-gradient(circle at 72% 66%, rgb(212 175 106 / 20%) 0 2px, transparent 3px),
+      radial-gradient(circle at 38% 74%, rgb(134 168 180 / 18%) 0 2px, transparent 3px),
+      radial-gradient(circle at 50% 44%, rgb(216 247 255 / 8%), transparent 42%);
+    background-size:
+      180px 180px,
+      240px 240px,
+      220px 220px,
+      260px 260px,
+      auto;
+    opacity: 0.82;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { slugifyStr } from "@/utils/slugify";
+import { getPath } from "@/utils/getPath";
+import Datetime from "./Datetime.astro";
+
+type Props = {
+  variant?: "h2" | "h3";
+} & CollectionEntry<"blog">;
+
+const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+
+const { title, description, ...props } = data;
+const href = `${getPath(id, filePath)}/`;
+---
+
+<li class="my-3">
+  <a
+    href={href}
+    class:list={[
+      "-mx-3 block rounded-md px-3 py-3",
+      "transition-colors hover:bg-muted/35",
+      "focus-visible:no-underline focus-visible:underline-offset-0",
+      "group",
+    ]}
+  >
+    <Heading
+      class="text-lg font-medium text-accent decoration-dashed underline-offset-4 group-hover:underline"
+      style={{ viewTransitionName: slugifyStr(title.replaceAll(".", "-")) }}
+    >
+      {title}
+    </Heading>
+    <Datetime {...props} class="mt-1" />
+    <p class="mt-1 text-foreground">{description}</p>
+  </a>
+</li>

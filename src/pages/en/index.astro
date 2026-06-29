@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import MumongKineticHome from "@/components/home/MumongKineticHome.astro";
+import { englishPosts, englishTagLabels } from "@/data/english";
+import { getPath } from "@/utils/getPath";
+import getSortedPosts from "@/utils/getSortedPosts";
+import { SITE } from "@/config";
+
+const dateFormatter = new Intl.DateTimeFormat("en", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  timeZone: SITE.timezone,
+});
+const dateFormatterZh = new Intl.DateTimeFormat("zh-CN", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  timeZone: SITE.timezone,
+});
+const posts = await getCollection("blog", ({ data }) => !data.draft);
+const chinesePostsBySlug = new Map(getSortedPosts(posts).map(post => [post.id, post]));
+
+const homePosts = englishPosts.slice(0, 6).map(post => {
+  const postZh = chinesePostsBySlug.get(post.slug);
+  const hrefZh = postZh ? `${getPath(postZh.id, postZh.filePath)}/` : `/en/posts/${post.slug}/`;
+  const tagEn = englishTagLabels[post.tags[0]] ?? post.tags[0] ?? "Notes";
+  const tagZh = postZh?.data.tags?.[0] ?? tagEn;
+
+  return {
+    title: post.title,
+    titleEn: post.title,
+    titleZh: postZh?.data.title,
+    description: post.description,
+    descriptionEn: post.description,
+    descriptionZh: postZh?.data.description,
+    href: `/en/posts/${post.slug}/`,
+    hrefEn: `/en/posts/${post.slug}/`,
+    hrefZh,
+    meta: dateFormatter.format(new Date(post.publishedAt)),
+    metaEn: dateFormatter.format(new Date(post.publishedAt)),
+    metaZh: postZh ? dateFormatterZh.format(postZh.data.pubDatetime) : dateFormatter.format(new Date(post.publishedAt)),
+    tag: tagEn,
+    tagEn,
+    tagZh,
+  };
+});
+---
+
+<Layout
+  title="Mumong Wang | AI Workflow Builder"
+  description="Mumong Wang's personal homepage for Agent workflows, practical problem solving, selected work, articles, and resume."
+  lang="en"
+>
+  <MumongKineticHome initialLang="en" posts={homePosts} />
+</Layout>

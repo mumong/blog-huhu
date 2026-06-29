@@ -1,0 +1,17 @@
+services:
+  blog:
+    build: .
+    ports:
+      - "4321:4321"
+    volumes:
+      # 挂载文章目录，方便修改
+      - ./src/data/blog:/app/src/data/blog
+      # 挂载简历页面
+      - ./src/pages/resume.astro:/app/src/pages/resume.astro
+      # 挂载图片目录
+      - ./src/assets/images:/app/src/assets/images
+      # 挂载配置文件
+      - ./src/config.ts:/app/src/config.ts
+    environment:
+      - NODE_ENV=development
+    restart: unless-stopped

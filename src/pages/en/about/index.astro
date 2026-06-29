@@ -1,0 +1,84 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import { SITE } from "@/config";
+---
+
+<Layout
+  title={`About Mumong | ${SITE.title}`}
+  description="A short English introduction to Mumong, his work, interests, and contact links."
+  lang="en"
+>
+  <Header />
+  <main
+    id="main-content"
+    data-pagefind-body
+    data-pagefind-filter="language:en"
+    class="app-layout"
+  >
+    <section class="app-prose mb-28 max-w-app">
+      <h1>About Mumong</h1>
+
+      <p>
+        I am Mumong, a cloud-native platform engineer focused on AI Agent
+        engineering, AIOps, and LLM application infrastructure.
+      </p>
+
+      <p>
+        I am interested in systems that make work faster, more reliable, and
+        easier to repeat: AIOps Agents, tool-using workflows, observability
+        foundations, AI coding practices, and practical deployment notes.
+      </p>
+
+      <p>
+        My current direction is to connect cloud-native engineering with AI
+        productivity: using Agents, structured tools, and observability evidence
+        to turn messy operational work into clearer workflows.
+      </p>
+
+      <h2>What I Work On</h2>
+      <ul>
+        <li>AI Agent engineering for real operational workflows.</li>
+        <li>Cloud-native platforms, Kubernetes, monitoring, and observability.</li>
+        <li>LLM infrastructure, local model serving, vLLM, Ray, and Kubeflow.</li>
+        <li>Writing practical technical notes from real deployment and debugging work.</li>
+      </ul>
+
+      <h2>Why This Blog Exists</h2>
+      <p>
+        This site is both a personal homepage and a technical notebook. The
+        Chinese articles keep the full details. The English section gives
+        overseas readers a fast way to understand my direction, projects, and
+        technical interests.
+      </p>
+
+      <h2>How to Read This Site</h2>
+      <ul>
+        <li>Start with English briefs if you want the main idea quickly.</li>
+        <li>Use topic pages to browse AI Agents, AIOps, LLM infrastructure, and observability.</li>
+        <li>Open the original Chinese article when you want complete implementation notes.</li>
+        <li>Use the resume page for a compact career and project overview.</li>
+      </ul>
+
+      <h2>Links</h2>
+      <ul>
+        <li>GitHub: <a href="https://github.com/mumong">github.com/mumong</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/mumong/">linkedin.com/in/mumong</a></li>
+        <li>Email: <a href="mailto:z843425421@gmail.com">z843425421@gmail.com</a></li>
+      </ul>
+
+      <div class="not-prose mt-8 flex flex-wrap gap-3">
+        <LinkButton href="/en/posts/">Read English briefs</LinkButton>
+        <LinkButton
+          href="/resume/index.html?lang=en"
+          class="border border-border bg-transparent hover:bg-card"
+        >
+          Open English resume
+        </LinkButton>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

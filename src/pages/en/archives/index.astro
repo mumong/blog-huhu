@@ -1,0 +1,61 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/layouts/Main.astro";
+import { englishPosts } from "@/data/english";
+import { SITE } from "@/config";
+
+const postsByYear = Object.entries(
+  englishPosts.reduce<Record<string, typeof englishPosts>>((groups, post) => {
+    const year = new Date(post.publishedAt).getFullYear().toString();
+    groups[year] = [...(groups[year] ?? []), post];
+    return groups;
+  }, {})
+).sort(([a], [b]) => Number(b) - Number(a));
+
+const dateFormatter = new Intl.DateTimeFormat("en", {
+  month: "short",
+  day: "numeric",
+});
+---
+
+<Layout
+  title={`English Archives | ${SITE.title}`}
+  description="Chronological archive of English briefs on Mumong's blog."
+  lang="en"
+>
+  <Header />
+  <Main pageTitle="Archives" pageDesc="English briefs by publishing date.">
+    {postsByYear.map(([year, posts]) => (
+      <section class="mb-10">
+        <h2 class="text-2xl font-bold">
+          {year}
+          <sup class="ml-1 text-sm">{posts.length}</sup>
+        </h2>
+        <ul class="mt-4">
+          {posts
+            .sort(
+              (a, b) =>
+                new Date(b.publishedAt).getTime() -
+                new Date(a.publishedAt).getTime()
+            )
+            .map(post => (
+              <li class="my-3">
+                <a
+                  href={`/en/posts/${post.slug}/`}
+                  class="-mx-3 grid gap-2 rounded-md px-3 py-3 transition-colors hover:bg-muted/35 sm:grid-cols-[7rem_1fr]"
+                >
+                  <time class="text-sm text-foreground/70">
+                    {dateFormatter.format(new Date(post.publishedAt))}
+                  </time>
+                  <span class="font-medium text-accent">{post.title}</span>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))}
+  </Main>
+  <Footer />
+</Layout>

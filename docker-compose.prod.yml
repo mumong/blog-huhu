@@ -1,0 +1,37 @@
+services:
+  blog:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    image: blog-huhu:prod
+    container_name: blog-huhu-prod
+    ports:
+      - "127.0.0.1:4321:80"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - blog-network
+
+networks:
+  blog-network:
+    driver: bridge

@@ -1,0 +1,49 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/layouts/Main.astro";
+import { englishPosts, englishTagLabels } from "@/data/english";
+import { SITE } from "@/config";
+
+const dateFormatter = new Intl.DateTimeFormat("en", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+---
+
+<Layout
+  title={`English Briefs | ${SITE.title}`}
+  description="English summaries and key takeaways for every article on Mumong's blog."
+  lang="en"
+>
+  <Header />
+  <Main
+    pageTitle="English Briefs"
+    pageDesc="Every current post has an English guide for fast understanding."
+  >
+    <ul>
+      {englishPosts.map(post => (
+        <li class="my-4">
+          <a
+            href={`/en/posts/${post.slug}/`}
+            class="-mx-3 block rounded-md px-3 py-3 transition-colors hover:bg-muted/35"
+          >
+            <h2 class="text-lg font-medium text-accent decoration-dashed underline-offset-4 hover:underline">
+              {post.title}
+            </h2>
+            <time class="mt-1 block text-sm text-foreground/75">
+              {dateFormatter.format(new Date(post.publishedAt))}
+            </time>
+            <p class="mt-2 text-foreground">{post.description}</p>
+            <p class="mt-2 text-sm text-foreground/75">
+              {post.tags.map(tag => englishTagLabels[tag] ?? tag).join(" / ")}
+            </p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Main>
+  <Footer />
+</Layout>

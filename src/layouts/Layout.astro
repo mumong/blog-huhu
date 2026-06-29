@@ -1,0 +1,333 @@
+---
+import { PUBLIC_GOOGLE_SITE_VERIFICATION } from "astro:env/client";
+import { ClientRouter } from "astro:transitions";
+import { SITE } from "@/config";
+import "@/styles/global.css";
+
+type Props = {
+  title?: string;
+  author?: string;
+  profile?: string;
+  description?: string;
+  ogImage?: string;
+  canonicalURL?: string;
+  pubDatetime?: Date;
+  modDatetime?: Date | null;
+  scrollSmooth?: boolean;
+  lang?: "zh" | "en";
+};
+
+const {
+  title = SITE.title,
+  author = SITE.author,
+  profile = SITE.profile,
+  description = SITE.desc,
+  ogImage = SITE.ogImage ? `/${SITE.ogImage}` : "/og.png",
+  canonicalURL = new URL(Astro.url.pathname, Astro.url),
+  pubDatetime,
+  modDatetime,
+  scrollSmooth = false,
+  lang = SITE.lang ?? "en",
+} = Astro.props;
+
+const socialImageURL = new URL(ogImage, Astro.url);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: `${title}`,
+  image: `${socialImageURL}`,
+  datePublished: `${pubDatetime?.toISOString()}`,
+  ...(modDatetime && { dateModified: modDatetime.toISOString() }),
+  author: [
+    {
+      "@type": "Person",
+      name: `${author}`,
+      ...(profile && { url: profile }),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html
+  dir={SITE.dir}
+  lang={lang}
+  class={scrollSmooth ? "scroll-smooth" : undefined}
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ClientRouter />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- General Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="author" content={author} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={socialImageURL} />
+
+    <!-- Article Published/Modified time -->
+    {
+      pubDatetime && (
+        <meta
+          property="article:published_time"
+          content={pubDatetime.toISOString()}
+        />
+      )
+    }
+    {
+      modDatetime && (
+        <meta
+          property="article:modified_time"
+          content={modDatetime.toISOString()}
+        />
+      )
+    }
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={socialImageURL} />
+
+    <!-- Google JSON-LD Structured data -->
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(structuredData)}
+    />
+
+    <!-- Enable RSS feed auto-discovery  -->
+    <!-- https://docs.astro.build/en/recipes/rss/#enabling-rss-feed-auto-discovery -->
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE.title}
+      href={new URL("rss.xml", Astro.site)}
+    />
+
+    <meta name="theme-color" content="" />
+
+    {
+      // If PUBLIC_GOOGLE_SITE_VERIFICATION is set in the environment variable,
+      // include google-site-verification tag in the heading
+      // Learn more: https://support.google.com/webmasters/answer/9008080#meta_tag_verification&zippy=%2Chtml-tag
+      PUBLIC_GOOGLE_SITE_VERIFICATION && (
+        <meta
+          name="google-site-verification"
+          content={PUBLIC_GOOGLE_SITE_VERIFICATION}
+        />
+      )
+    }
+
+    <!-- Minimal inline script to prevent FOUC - sets theme immediately -->
+    <script is:inline>
+      (function () {
+        const initialColorScheme = ""; // "light" | "dark"
+        const currentTheme = localStorage.getItem("theme");
+
+        function getPreferTheme() {
+          if (currentTheme) return currentTheme;
+          if (initialColorScheme) return initialColorScheme;
+          return window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+
+        const themeValue = getPreferTheme();
+
+        // Set theme immediately to prevent flash
+        document.firstElementChild?.setAttribute("data-theme", themeValue);
+
+        // Export minimal API for external script
+        window.theme = {
+          themeValue: themeValue,
+          getTheme: () => window.theme.themeValue,
+          setTheme: val => {
+            window.theme.themeValue = val;
+          },
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+
+    <!-- Load full theme logic -->
+    <script src="../scripts/theme.ts"></script>
+    <script is:inline>
+      (function () {
+        const navWarmupDelay = 700;
+        const navWarmupGap = 120;
+        const navWarmupLimit = 14;
+        const cacheResetVersion = "20260626-2";
+        const cacheResetKey = "blog-cache-reset-version";
+        const swUrl = "/sw.js?v=20260626-2";
+        const warmedUrls = new Set();
+        const isLocalPreviewHost = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
+        const isLabRoute = location.pathname.startsWith("/lab/");
+
+        async function resetOldServiceWorkerCache() {
+          if (!("serviceWorker" in navigator) || !("caches" in window)) return false;
+          if (localStorage.getItem(cacheResetKey) === cacheResetVersion) return false;
+
+          localStorage.setItem(cacheResetKey, cacheResetVersion);
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(registrations.map(registration => registration.unregister()));
+          const keys = await caches.keys();
+          await Promise.all(
+            keys
+              .filter(key => key.startsWith("blog-nav-"))
+              .map(key => caches.delete(key))
+          );
+          return true;
+        }
+
+        function canWarmNavigation() {
+          const connection = navigator.connection;
+          return !(
+            connection &&
+            (connection.saveData || /2g/.test(connection.effectiveType || ""))
+          );
+        }
+
+        function idle(callback) {
+          if ("requestIdleCallback" in window) {
+            window.requestIdleCallback(callback, { timeout: 4000 });
+            return;
+          }
+          window.setTimeout(callback, navWarmupDelay);
+        }
+
+        async function warmNavigationCache() {
+          if (!canWarmNavigation()) return;
+
+          const priorityPaths = [
+            "/",
+            "/en/",
+            "/posts/",
+            "/en/posts/",
+            "/search/",
+            "/en/search/",
+            "/tags/",
+            "/en/tags/",
+            "/archives/",
+            "/en/archives/",
+          ];
+
+          const alternateHome = location.pathname.startsWith("/en/")
+            ? "/"
+            : "/en/";
+          const linkUrls = [
+            ...document.querySelectorAll(
+              "a[data-astro-prefetch='viewport'], .article-card, .portfolio-nav a, .hero-ctas a, .inline-links a"
+            ),
+          ]
+            .map(link => new URL(link.href, location.href))
+            .filter(isWarmableUrl);
+          const urls = [
+            ...new Set(
+              [
+                new URL(alternateHome, location.href),
+                ...priorityPaths.map(path => new URL(path, location.href)),
+                ...linkUrls,
+              ]
+                .filter(isWarmableUrl)
+                .map(url => {
+                  url.search = "";
+                  url.hash = "";
+                  return url.href;
+                })
+                .filter(href => new URL(href).pathname !== location.pathname)
+            ),
+          ].slice(0, navWarmupLimit);
+
+          for (const href of urls) {
+            await new Promise(resolve => window.setTimeout(resolve, navWarmupGap));
+            warmUrl(href);
+          }
+        }
+
+        function isWarmableUrl(url) {
+          return (
+            url.origin === location.origin &&
+            !url.hash &&
+            !url.pathname.startsWith("/resume/") &&
+            !url.pathname.startsWith("/lab/") &&
+            !url.pathname.startsWith("/cdn-cgi/") &&
+            !url.pathname.includes(".")
+          );
+        }
+
+        function warmUrl(href) {
+          const url = new URL(href, location.href);
+          url.search = "";
+          url.hash = "";
+          if (!isWarmableUrl(url) || warmedUrls.has(url.href)) return;
+          warmedUrls.add(url.href);
+          fetch(url.href, {
+            headers: { Accept: "text/html" },
+            priority: "low",
+            credentials: "same-origin",
+            cache: "force-cache",
+          }).catch(() => warmedUrls.delete(url.href));
+        }
+
+        function installInstantWarmup() {
+          const maybeWarm = event => {
+            const link = event.target?.closest?.("a[href]");
+            if (!link) return;
+            warmUrl(link.href);
+          };
+          document.addEventListener("pointerover", maybeWarm, {
+            passive: true,
+            capture: true,
+          });
+          document.addEventListener("touchstart", maybeWarm, {
+            passive: true,
+            capture: true,
+          });
+          document.addEventListener("focusin", maybeWarm, true);
+        }
+
+        window.addEventListener("load", () => {
+          resetOldServiceWorkerCache()
+            .then(didReset => {
+              if (didReset) location.reload();
+            })
+            .catch(() => undefined);
+
+          installInstantWarmup();
+          if ((isLocalPreviewHost || isLabRoute) && "serviceWorker" in navigator) {
+            navigator.serviceWorker
+              .getRegistrations()
+              .then(registrations => Promise.all(registrations.map(registration => registration.unregister())))
+              .catch(() => undefined);
+            return;
+          }
+
+          if ("serviceWorker" in navigator) {
+            navigator.serviceWorker
+              .register(swUrl)
+              .then(() => idle(warmNavigationCache))
+              .catch(() => idle(warmNavigationCache));
+            return;
+          }
+
+          idle(warmNavigationCache);
+        });
+      })();
+    </script>
+  </body>
+</html>

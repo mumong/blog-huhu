@@ -1,0 +1,90 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/layouts/Main.astro";
+import {
+  englishTagLabels,
+  getEnglishPostsByTag,
+  getEnglishTags,
+} from "@/data/english";
+import { SITE } from "@/config";
+
+type Props = {
+  tag: string;
+  label: string;
+};
+
+export function getStaticPaths() {
+  return getEnglishTags().map(tag => ({
+    params: { tag: tag.tag },
+    props: { tag: tag.tag, label: tag.label },
+  }));
+}
+
+const { tag, label } = Astro.props;
+const posts = getEnglishPostsByTag(tag);
+
+const dateFormatter = new Intl.DateTimeFormat("en", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+---
+
+<Layout
+  title={`${label} | English Topics | ${SITE.title}`}
+  description={`English notes and article guides tagged with ${label}.`}
+  lang="en"
+>
+  <Header />
+  <Main
+    pageTitle={["Topic: ", label] as [string, string]}
+    titleTransition={tag}
+    pageDesc={`${posts.length} English guide${posts.length === 1 ? "" : "s"} in this topic.`}
+  >
+    <div class="mb-6 flex flex-wrap gap-2 text-sm">
+      {getEnglishTags().map(item => (
+        <a
+          href={`/en/tags/${item.tag}/`}
+          class:list={[
+            "rounded border border-border px-3 py-2 font-semibold hover:text-accent",
+            { "border-accent text-accent": item.tag === tag },
+          ]}
+        >
+          {item.label}
+          <span class="text-foreground/60">({item.count})</span>
+        </a>
+      ))}
+    </div>
+
+    <ul>
+      {posts.map(post => (
+        <li class="my-4">
+          <a
+            href={`/en/posts/${post.slug}/`}
+            class="-mx-3 block rounded-md px-3 py-3 transition-colors hover:bg-muted/35"
+          >
+            <h2 class="text-lg font-medium text-accent decoration-dashed underline-offset-4 hover:underline">
+              {post.title}
+            </h2>
+            <time class="mt-1 block text-sm text-foreground/75">
+              {dateFormatter.format(new Date(post.publishedAt))}
+            </time>
+            <p class="mt-2 text-foreground">{post.description}</p>
+            <p class="mt-2 text-sm text-foreground/75">
+              {post.tags.map(item => englishTagLabels[item] ?? item).join(" / ")}
+            </p>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-8">
+      <a href="/en/tags/" class="text-accent underline decoration-dashed underline-offset-4">
+        Back to all English topics
+      </a>
+    </div>
+  </Main>
+  <Footer />
+</Layout>

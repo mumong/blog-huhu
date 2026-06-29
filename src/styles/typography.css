@@ -1,0 +1,183 @@
+@plugin "@tailwindcss/typography";
+
+@layer base {
+  /* ===== Override default Tailwind Typography styles ===== */
+  .app-prose {
+    @apply prose;
+    @apply min-w-0 max-w-full wrap-break-word;
+
+    > * {
+      @apply min-w-0 max-w-full;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    th {
+      @apply mb-3 text-foreground;
+    }
+
+    h3 {
+      @apply italic;
+    }
+
+    p,
+    strong,
+    ol,
+    ul,
+    figcaption,
+    table,
+    code {
+      @apply text-foreground;
+    }
+
+    a {
+      @apply wrap-break-word text-foreground decoration-dashed underline-offset-4 hover:text-accent focus-visible:no-underline;
+    }
+
+    ul {
+      @apply overflow-x-clip;
+    }
+
+    li {
+      @apply marker:text-accent;
+    }
+
+    hr {
+      @apply border-border;
+    }
+
+    img {
+      @apply mx-auto border border-border;
+    }
+
+    figcaption {
+      @apply opacity-75;
+    }
+
+    table {
+      th,
+      td {
+        @apply border border-border p-2;
+      }
+
+      th {
+        @apply py-1.5;
+      }
+
+      code {
+        @apply break-all sm:break-normal;
+      }
+    }
+
+    code {
+      @apply rounded bg-muted/75 p-1 wrap-break-word text-foreground before:content-none after:content-none;
+    }
+
+    .astro-code code {
+      @apply flex-[1_0_100%] bg-inherit p-0;
+    }
+
+    blockquote {
+      @apply border-s-accent/80 wrap-break-word opacity-80;
+    }
+
+    details {
+      @apply inline-block cursor-pointer text-foreground select-none [&_p]:hidden [&_ul]:my-0!;
+    }
+
+    .doc-lead {
+      @apply mt-0 rounded border border-border bg-muted/40 px-4 py-3 text-base leading-8;
+    }
+
+    .doc-note {
+      @apply rounded border-s-4 border-s-accent bg-muted/30 px-4 py-3 text-sm leading-7 opacity-90;
+    }
+
+    .doc-figure {
+      @apply my-8 w-full max-w-full;
+
+      img {
+        @apply mx-auto max-h-[760px] w-auto max-w-full rounded border border-border bg-background object-contain shadow-sm;
+      }
+
+      figcaption {
+        @apply mt-2 text-center text-sm opacity-70;
+      }
+    }
+
+    .doc-table-wrap {
+      @apply my-6 w-full max-w-full overflow-x-auto rounded border border-border;
+
+      table {
+        @apply my-0 min-w-full border-0 text-sm;
+      }
+
+      th,
+      td {
+        @apply min-w-32 align-top;
+      }
+    }
+
+    .doc-code {
+      @apply my-5 box-border w-full max-w-full overflow-auto rounded border border-border bg-muted/40 p-4 text-sm leading-6;
+      max-height: min(560px, 80svh);
+
+      code {
+        @apply block whitespace-pre bg-transparent p-0 font-mono text-sm before:content-none after:content-none;
+      }
+    }
+
+    .doc-collapsible {
+      @apply my-5 block w-full max-w-full cursor-auto rounded border border-border bg-muted/20 p-0 text-foreground select-text;
+
+      summary {
+        @apply cursor-pointer rounded-t px-4 py-3 font-semibold text-accent;
+      }
+
+      p,
+      ul {
+        @apply block;
+      }
+
+      .doc-code {
+        @apply m-0 max-h-[640px] rounded-t-none border-x-0 border-b-0;
+      }
+    }
+
+    summary {
+      @apply focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent focus-visible:outline-dashed;
+    }
+
+    pre {
+      @apply focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-dashed;
+    }
+  }
+
+  /* ===== Code Blocks & Syntax Highlighting ===== */
+  .astro-code {
+    @apply flex border bg-(--shiki-light-bg) text-(--shiki-light) outline-border [&_span]:text-(--shiki-light);
+  }
+
+  html[data-theme="dark"] .astro-code {
+    @apply bg-(--shiki-dark-bg) text-(--shiki-dark) [&_span]:text-(--shiki-dark);
+  }
+
+  /* Styles for Shiki transformers */
+  /* https://shiki.style/packages/transformers */
+  .astro-code {
+    .line.diff.add {
+      @apply relative inline-block w-full bg-green-400/20 before:absolute before:-left-3 before:text-green-500 before:content-['+'];
+    }
+    .line.diff.remove {
+      @apply relative inline-block w-full bg-red-500/20 before:absolute before:-left-3 before:text-red-500 before:content-['-'];
+    }
+    .line.highlighted {
+      @apply inline-block w-full bg-slate-400/20;
+    }
+    .highlighted-word {
+      @apply rounded-sm border border-border px-0.5 py-px;
+    }
+  }
+}

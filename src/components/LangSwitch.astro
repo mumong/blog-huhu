@@ -1,0 +1,38 @@
+---
+type Props = {
+  currentLang: "zh" | "en";
+  slug: string;
+};
+
+const { currentLang, slug } = Astro.props;
+
+// 从slug中提取基础slug（去掉语言后缀）
+const baseSlug = slug.replace(/-(zh|en)$/, "").replace(/\.(zh|en)$/, "");
+const zhSlug = `${baseSlug}-zh`;
+const enSlug = `${baseSlug}-en`;
+---
+
+<div class="lang-switch flex gap-2 text-sm">
+  <a
+    href={`/posts/${zhSlug}/`}
+    class:list={[
+      "rounded px-2 py-0.5 transition-colors",
+      currentLang === "zh"
+        ? "bg-skin-accent text-skin-inverted"
+        : "bg-skin-card text-skin-base hover:bg-skin-accent/20",
+    ]}
+  >
+    中文
+  </a>
+  <a
+    href={`/posts/${enSlug}/`}
+    class:list={[
+      "rounded px-2 py-0.5 transition-colors",
+      currentLang === "en"
+        ? "bg-skin-accent text-skin-inverted"
+        : "bg-skin-card text-skin-base hover:bg-skin-accent/20",
+    ]}
+  >
+    EN
+  </a>
+</div>

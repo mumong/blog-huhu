@@ -1,0 +1,62 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import MumongKineticHome from "@/components/home/MumongKineticHome.astro";
+import { englishPosts, englishTagLabels } from "@/data/english";
+import { SITE } from "@/config";
+import { getPath } from "@/utils/getPath";
+import getSortedPosts from "@/utils/getSortedPosts";
+
+const posts = await getCollection("blog", ({ data }) => !data.draft);
+const sortedPosts = getSortedPosts(posts);
+const englishPostsBySlug = new Map(englishPosts.map(post => [post.slug, post]));
+const dateFormatterEn = new Intl.DateTimeFormat("en", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  timeZone: SITE.timezone,
+});
+const dateFormatterZh = new Intl.DateTimeFormat("zh-CN", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  timeZone: SITE.timezone,
+});
+
+const homePosts = sortedPosts.slice(0, 6).map(post => {
+  const postEn = englishPostsBySlug.get(post.id);
+  const tagZh = post.data.tags?.[0] ?? "notes";
+  const tagEn = postEn
+    ? englishTagLabels[postEn.tags[0]] ?? postEn.tags[0] ?? "Notes"
+    : tagZh;
+  const hrefZh = `${getPath(post.id, post.filePath)}/`;
+
+  return {
+    title: post.data.title,
+    titleZh: post.data.title,
+    titleEn: postEn?.title,
+    description: post.data.description,
+    descriptionZh: post.data.description,
+    descriptionEn: postEn?.description,
+    href: hrefZh,
+    hrefZh,
+    hrefEn: postEn ? `/en/posts/${postEn.slug}/` : hrefZh,
+    meta: dateFormatterZh.format(post.data.pubDatetime),
+    metaZh: dateFormatterZh.format(post.data.pubDatetime),
+    metaEn: postEn
+      ? dateFormatterEn.format(new Date(postEn.publishedAt))
+      : dateFormatterZh.format(post.data.pubDatetime),
+    tag: tagZh,
+    tagZh,
+    tagEn,
+  };
+});
+---
+
+<Layout
+  title="Huhu -- AI Workflow Builder"
+  description="专注 AI Agent 落地、AIOps、可观测性与 Codex 实践，擅长将真实业务流程拆解为可复用的 AI 工作流。"
+  lang="zh"
+>
+  <MumongKineticHome initialLang="zh" posts={homePosts} />
+</Layout>

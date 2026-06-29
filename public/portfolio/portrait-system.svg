@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1125" viewBox="0 0 900 1125">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17191b"/>
+      <stop offset=".5" stop-color="#090a0b"/>
+      <stop offset="1" stop-color="#21180e"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="52%" cy="36%" r="42%">
+      <stop offset="0" stop-color="#d6b16e" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#d6b16e" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#fff" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="1125" fill="url(#bg)"/>
+  <rect width="900" height="1125" fill="url(#grid)"/>
+  <circle cx="462" cy="362" r="260" fill="url(#halo)"/>
+  <path d="M452 236c88 0 152 66 152 153 0 94-65 172-152 172-86 0-153-78-153-172 0-87 65-153 153-153Z" fill="#d6b16e" opacity=".18"/>
+  <path d="M246 838c26-170 118-260 208-260s185 90 211 260" fill="#f4efe6" opacity=".08"/>
+  <path d="M236 844c30-180 124-292 219-292s199 112 229 292" fill="none" stroke="#d6b16e" stroke-opacity=".58" stroke-width="2"/>
+  <path d="M165 166h210M530 145h205M144 955h610" stroke="#8fc7d8" stroke-opacity=".34"/>
+  <text x="58" y="1030" fill="#f4efe6" fill-opacity=".3" font-family="Avenir Next, sans-serif" font-size="34" letter-spacing="8">AI / BRAND / WEB</text>
+</svg>

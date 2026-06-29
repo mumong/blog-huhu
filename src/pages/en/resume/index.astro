@@ -1,0 +1,60 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import { SITE } from "@/config";
+---
+
+<Layout
+  title={`English Resume | ${SITE.title}`}
+  description="English resume entry for Mumong Wang."
+  lang="en"
+>
+  <Header />
+  <main
+    id="main-content"
+    data-pagefind-body
+    data-pagefind-filter="language:en"
+    class="app-layout"
+  >
+    <section class="app-prose mb-28 max-w-app">
+      <h1>English Resume</h1>
+      <p>
+        This is the English resume entry for Mumong Wang, a cloud-native and
+        AI Agent engineer based in Beijing with a master's degree background.
+      </p>
+      <p>
+        The full resume includes work experience, AIOps Agent projects,
+        Kubernetes platform work, LLM application infrastructure, skills,
+        education, and contact information.
+      </p>
+
+      <h2>Focus Areas</h2>
+      <ul>
+        <li>AI Agent engineering for operational and productivity workflows.</li>
+        <li>Cloud-native platforms, Kubernetes, observability, and DevOps.</li>
+        <li>LLM infrastructure, local model serving, vLLM, Ray, and Kubeflow.</li>
+        <li>Turning ideas into practical tools, demos, and repeatable workflows.</li>
+      </ul>
+
+      <h2>Best Entry Points</h2>
+      <ul>
+        <li>Use the full resume for a compact career and project overview.</li>
+        <li>Read the English briefs to understand the technical writing direction.</li>
+        <li>Open the Chinese originals when you need complete implementation notes.</li>
+      </ul>
+
+      <div class="not-prose mt-8 flex flex-wrap gap-3">
+        <LinkButton href="/resume/index.html?lang=en">Open full English resume</LinkButton>
+        <LinkButton
+          href="/en/posts/"
+          class="border border-border bg-transparent hover:bg-card"
+        >
+          Read English briefs
+        </LinkButton>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

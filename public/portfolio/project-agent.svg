@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+  <rect width="1100" height="760" fill="#070808"/>
+  <defs>
+    <pattern id="g" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6b16e"/><stop offset="1" stop-color="#8fc7d8"/></linearGradient>
+  </defs>
+  <rect width="1100" height="760" fill="url(#g)"/>
+  <g fill="none" stroke="url(#l)" stroke-width="2">
+    <path d="M120 384H328M328 384C328 250 460 204 550 204s222 46 222 180M772 384h208"/>
+    <path d="M328 384c0 134 132 180 222 180s222-46 222-180"/>
+  </g>
+  <g fill="#111315" stroke="#f4efe6" stroke-opacity=".2">
+    <rect x="104" y="314" width="216" height="140"/>
+    <rect x="442" y="134" width="216" height="140"/>
+    <rect x="442" y="494" width="216" height="140"/>
+    <rect x="780" y="314" width="216" height="140"/>
+  </g>
+  <g fill="#f4efe6" font-family="Avenir Next, sans-serif" font-weight="700">
+    <text x="136" y="388" font-size="30">Layer</text>
+    <text x="470" y="208" font-size="30">Evidence</text>
+    <text x="493" y="568" font-size="30">RCA</text>
+    <text x="816" y="388" font-size="30">Conclusion</text>
+  </g>
+  <text x="70" y="690" fill="#d6b16e" font-family="Avenir Next, sans-serif" font-size="22" letter-spacing="5">AIOPS AGENT WORKFLOW</text>
+</svg>

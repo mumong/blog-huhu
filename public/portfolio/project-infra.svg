@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+  <rect width="1100" height="760" fill="#090909"/>
+  <defs>
+    <linearGradient id="bar" x1="0" x2="1"><stop stop-color="#d6b16e"/><stop offset="1" stop-color="#8fc7d8"/></linearGradient>
+  </defs>
+  <g opacity=".9">
+    <rect x="94" y="120" width="210" height="520" fill="#101214" stroke="#fff" stroke-opacity=".12"/>
+    <rect x="332" y="190" width="210" height="450" fill="#101214" stroke="#fff" stroke-opacity=".12"/>
+    <rect x="570" y="260" width="210" height="380" fill="#101214" stroke="#fff" stroke-opacity=".12"/>
+    <rect x="808" y="330" width="210" height="310" fill="#101214" stroke="#fff" stroke-opacity=".12"/>
+  </g>
+  <rect x="94" y="120" width="210" height="7" fill="url(#bar)"/>
+  <rect x="332" y="190" width="210" height="7" fill="url(#bar)"/>
+  <rect x="570" y="260" width="210" height="7" fill="url(#bar)"/>
+  <rect x="808" y="330" width="210" height="7" fill="url(#bar)"/>
+  <g fill="#f4efe6" font-family="Avenir Next, sans-serif" font-weight="700">
+    <text x="124" y="188" font-size="30">Kubeflow</text>
+    <text x="362" y="258" font-size="30">Volcano</text>
+    <text x="600" y="328" font-size="30">Ray</text>
+    <text x="838" y="398" font-size="30">vLLM</text>
+  </g>
+  <g stroke="#8fc7d8" stroke-opacity=".32">
+    <path d="M304 500h28M542 500h28M780 500h28"/>
+    <path d="M318 486l14 14-14 14M556 486l14 14-14 14M794 486l14 14-14 14"/>
+  </g>
+  <text x="70" y="690" fill="#d6b16e" font-family="Avenir Next, sans-serif" font-size="22" letter-spacing="5">AI INFRA TOOLCHAIN</text>
+</svg>

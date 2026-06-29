@@ -1,0 +1,1095 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+
+export const prerender = true;
+
+const resume = {
+  zh: {
+    label: "中文",
+    name: "王虎虎",
+    altName: "Mumong Wang",
+    headline: "Agent 开发工程师 / 大模型应用工程师",
+    location: "北京",
+    degree: "硕士学历",
+    contact: [
+      {
+        label: "Email",
+        value: "z843425421@gmail.com",
+        href: "mailto:z843425421@gmail.com",
+      },
+      {
+        label: "GitHub",
+        value: "github.com/mumong",
+        href: "https://github.com/mumong",
+      },
+      {
+        label: "LinkedIn",
+        value: "linkedin.com/in/mumong",
+        href: "https://www.linkedin.com/in/mumong/",
+      },
+    ],
+    summary:
+      "云原生平台工程出身，聚焦 LLM Agent 应用工程化。擅长通过任务编排、上下文管理、工具调用、执行追踪与评测闭环，提升 Agent 应用在真实运维场景中的稳定性和可迭代性。",
+    coreTitle: "核心能力",
+    core: [
+      [
+        "Agent 工程化",
+        "LangGraph Workflow、MCP Tool Use、结构化 Handoff、Pydantic 输出约束、兜底逻辑。",
+      ],
+      [
+        "上下文工程",
+        "Prompt 缓存、工具输出压缩、状态摘要、输入裁剪，适配本地小模型长上下文限制。",
+      ],
+      [
+        "云原生 / 可观测",
+        "Kubernetes、Helm、Prometheus、EFK、DeepFlow、InfluxDB、Langfuse。",
+      ],
+      [
+        "AI Coding",
+        "使用 Codex / Claude Code 结合 speckit、superpowers 做需求拆解、SDD、Review 和 badcase 复盘。",
+      ],
+    ],
+    currentTitle: "工作经历",
+    current: {
+      company: "某云原生与通信技术研究机构",
+      role: "云平台研发工程师（云原生 / Agent 开发方向）",
+      date: "2024.06 - 至今",
+      bullets: [
+        "围绕云原生平台与 AIOps Agent 落地，建设可观测数据底座，设计 Agent 四节点诊断链路与快速查询链路。",
+        "参与 AI Infra 工具调研部署，围绕 Kubeflow、Volcano / Ray、vLLM / LMDeploy 完成部署验证和文档沉淀。",
+        "将 AI Coding 用作工程质量控制手段，把需求拆解、代码审查和 badcase 复盘固化到目标开发流程中。",
+      ],
+    },
+    educationTitle: "教育经历",
+    education: [
+      ["上海师范大学", "硕士，电子信息", "2021.09 - 2024.06"],
+      ["西南交通大学（211）", "本科，电子信息科学与技术", "2017.09 - 2021.06"],
+    ],
+    skillsTitle: "技能栈",
+    skills: [
+      [
+        "AI / Agent",
+        "LangGraph、LangChain、Langfuse、MCP、HolmesGPT、Codex、Claude Code",
+      ],
+      [
+        "工程栈",
+        "Go、Python、Shell、Kubernetes、Docker、Prometheus、EFK、InfluxDB、Harbor",
+      ],
+      [
+        "AI Infra",
+        "Kubeflow、Volcano、Ray、vLLM、LMDeploy；了解训练流水线、批量调度、推理服务部署",
+      ],
+    ],
+    projectsTitle: "项目经历",
+    projectsNote: "简历默认只放结果和职责；需要细节时展开。",
+    projects: [
+      {
+        name: "AIOps Agent 工程化实践",
+        tag: "Agent 工程化 / 智能运维",
+        tech: "FastAPI · LangGraph · MCP · Pydantic · Kubernetes · Prometheus · Langfuse",
+        bullets: [
+          "设计并实现 Kubernetes 智能运维 Agent Demo，支持问题查询、证据收集、根因标签判断和结构化报告输出。",
+          "将诊断拆解为 Layer / Evidence / RCA / Conclusion 四阶段工作流，用结构化 handoff 降低长上下文下的跑偏风险。",
+          "构建 Pod 异常 E2E 评测体系，代表性 clean case 完成 450 次成功运行，根因标签命中率 94.7%，Runbook 覆盖率 99.6%。",
+        ],
+        detail:
+          "扩展细节：通过 MCP 解耦 Kubernetes、Prometheus、Helm、日志等能力；设计 ObservationProcessor，把工具输出拆成 raw / structured / summary 三类产物，`kubectl_describe` 等重型输出最高压缩约 95%，同时保留审计回看能力。针对本地 32B 小模型的上下文漂移和 JSON 输出不稳定，使用 Pydantic schema、节点边界和代码逻辑控制诊断流程。",
+      },
+      {
+        name: "云原生可观测平台与 Agent 数据底座",
+        tag: "可观测 / Evidence 构建",
+        tech: "Helm Chart · Prometheus · EFK · DeepFlow · kube-state-metrics · Langfuse",
+        bullets: [
+          "参与一体化可观测平台建设，覆盖指标、日志、调用链和 AI 业务可观测性，支撑云平台多维运行状态分析。",
+          "基于 Helm Chart 二次适配 Prometheus、EFK、DeepFlow 和内部组件，为 AIOps Agent 提供可验证 Evidence。",
+        ],
+        detail:
+          "扩展细节：把单指标监控升级为 metrics + logs + traces + AI observability 的统一观测体系；针对 InfluxDB 监控查询耗时问题做链路分析，梳理查询优化方向，为监控 API 和 Agent 查询能力提供依据。",
+      },
+      {
+        name: "云管平台统一监控查询 API",
+        tag: "平台 API / 多集群指标查询",
+        tech: "Go · Prometheus · Telegraf · InfluxDB · Cluster Label",
+        bullets: [
+          "开发统一监控查询 API，提供 CPU、内存、存储、网络流量等核心指标的多集群、多时间维度查询能力。",
+          "通过 Telegraf Cluster Label 支持多集群过滤、聚合和结构化返回，降低前端对底层存储差异的感知成本。",
+        ],
+        detail:
+          "扩展细节：该接口同时面向监控大屏、运维排查和后续 Agent 工具化接入，目标是把分散在不同集群中的 Prometheus 监控数据抽象为统一平台能力。",
+      },
+      {
+        name: "AI 云平台工具链集成",
+        tag: "AI Infra / 调研部署",
+        tech: "Kubeflow · Volcano · Ray · vLLM · LMDeploy · Kubernetes",
+        bullets: [
+          "调研并验证 Kubeflow、Volcano、Ray、vLLM、LMDeploy 等组件，覆盖训练流水线、批量调度、分布式计算和推理服务部署。",
+          "沉淀部署验证和技术文档，为 AI 云平台原型和后续平台化集成提供依据。",
+        ],
+        detail:
+          "扩展细节：Kubeflow 关注训练任务编排和平台化接入；Volcano / Ray 关注 Queue、PodGroup、Gang Scheduling、多租户和资源管理；vLLM / LMDeploy 关注模型服务化、显存约束、吞吐与部署形态。",
+      },
+    ],
+    previousTitle: "过往经历与补充",
+    previous: [
+      {
+        company: "某数字化咨询公司",
+        role: "DevOps 实习生",
+        date: "2023.10 - 2024.01",
+        text: "维护车联网服务构建流水线，排查构建失败、服务异常和环境配置问题；配置 Nginx 双向认证与容器化测试代理。",
+      },
+      {
+        company: "某云计算与大数据平台公司",
+        role: "云计算开发实习生",
+        date: "2022.07 - 2023.10",
+        text: "参与云平台产品部署开发、自动化脚本、多操作系统适配、Kubernetes 排障和技术支持；基于 AWS CloudFormation 实现 TDC 云上一键启动方案。",
+      },
+    ],
+    extraTitle: "补充项目",
+    extra: [
+      "参与 Kubernetes 异构资源调度器 Demo，调研 Dijkstra、Floyd 等图搜索算法并实现核心调度模块。",
+      "参与云平台安全体系建设，调研 RBAC、Kata/gVisor、SBOM、签名审计、漏洞扫描和 SLSA 供应链安全实践。",
+    ],
+  },
+  en: {
+    label: "English",
+    name: "Mumong Wang",
+    altName: "Wang Huhu",
+    headline: "Agent Developer / LLM Application Engineer",
+    location: "Beijing",
+    degree: "Master's degree",
+    contact: [
+      {
+        label: "Email",
+        value: "z843425421@gmail.com",
+        href: "mailto:z843425421@gmail.com",
+      },
+      {
+        label: "GitHub",
+        value: "github.com/mumong",
+        href: "https://github.com/mumong",
+      },
+      {
+        label: "LinkedIn",
+        value: "linkedin.com/in/mumong",
+        href: "https://www.linkedin.com/in/mumong/",
+      },
+    ],
+    summary:
+      "Cloud-native platform engineer focused on LLM Agent engineering. Experienced in improving Agent stability and iteration through workflow orchestration, context management, tool calling, tracing, and evaluation loops.",
+    coreTitle: "Core Strengths",
+    core: [
+      [
+        "Agent engineering",
+        "LangGraph workflow, MCP Tool Use, structured handoff, Pydantic output constraints, and fallback logic.",
+      ],
+      [
+        "Context engineering",
+        "Prompt caching, tool-output compression, state summaries, and input trimming for local small-model limits.",
+      ],
+      [
+        "Cloud native / observability",
+        "Kubernetes, Helm, Prometheus, EFK, DeepFlow, InfluxDB, and Langfuse.",
+      ],
+      [
+        "AI Coding",
+        "Use Codex / Claude Code with speckit and superpowers for SDD, review, and badcase iteration.",
+      ],
+    ],
+    currentTitle: "Experience",
+    current: {
+      company: "Cloud-native and communications technology research institute",
+      role: "Cloud Platform R&D Engineer (Cloud Native / Agent Development)",
+      date: "2024.06 - Present",
+      bullets: [
+        "Worked on cloud-native platform and AIOps Agent delivery, including observability data foundation and a four-stage Agent diagnosis workflow.",
+        "Researched and deployed AI Infra tools around Kubeflow, Volcano / Ray, and vLLM / LMDeploy, producing deployment validation and documentation.",
+        "Used AI Coding as an engineering quality-control practice, formalizing requirement breakdown, review, and badcase review into the development workflow.",
+      ],
+    },
+    educationTitle: "Education",
+    education: [
+      [
+        "Shanghai Normal University",
+        "M.S. in Electronic Information",
+        "2021.09 - 2024.06",
+      ],
+      [
+        "Southwest Jiaotong University (Project 211)",
+        "B.S. in Electronic Information Science and Technology",
+        "2017.09 - 2021.06",
+      ],
+    ],
+    skillsTitle: "Skills",
+    skills: [
+      [
+        "AI / Agent",
+        "LangGraph, LangChain, Langfuse, MCP, HolmesGPT, Codex, Claude Code",
+      ],
+      [
+        "Engineering",
+        "Go, Python, Shell, Kubernetes, Docker, Prometheus, EFK, InfluxDB, Harbor",
+      ],
+      [
+        "AI Infra",
+        "Kubeflow, Volcano, Ray, vLLM, LMDeploy; training pipelines, batch scheduling, inference serving",
+      ],
+    ],
+    projectsTitle: "Projects",
+    projectsNote:
+      "The main resume stays compact; expand only when details are needed.",
+    projects: [
+      {
+        name: "AIOps Agent Engineering Practice",
+        tag: "Agent Engineering / Intelligent Operations",
+        tech: "FastAPI · LangGraph · MCP · Pydantic · Kubernetes · Prometheus · Langfuse",
+        bullets: [
+          "Designed and implemented a Kubernetes AIOps Agent demo for issue query, evidence collection, root-cause labeling, and structured report generation.",
+          "Decomposed diagnosis into Layer / Evidence / RCA / Conclusion stages with structured handoff to reduce long-context drift.",
+          "Built a Pod-anomaly E2E evaluation system; representative clean cases reached 450 successful runs, 94.7% root-cause label hit rate, and 99.6% Runbook coverage.",
+        ],
+        detail:
+          "Details: decoupled Kubernetes, Prometheus, Helm, and logging capabilities through MCP; introduced an ObservationProcessor that stores tool outputs as raw / structured / summary artifacts, reducing heavy kubectl_describe context by up to about 95% while preserving auditability. For local 32B-model instability, used Pydantic schemas, node boundaries, and deterministic control logic.",
+      },
+      {
+        name: "Cloud-native Observability Platform and Agent Data Foundation",
+        tag: "Observability / Evidence Building",
+        tech: "Helm Chart · Prometheus · EFK · DeepFlow · kube-state-metrics · Langfuse",
+        bullets: [
+          "Contributed to an observability platform covering metrics, logs, tracing, and AI observability for cloud platform operations.",
+          "Adapted Helm Charts for Prometheus, EFK, DeepFlow, and internal components, providing verifiable evidence for AIOps Agent workflows.",
+        ],
+        detail:
+          "Details: upgraded monitoring from single metrics to unified metrics + logs + traces + AI observability; analyzed slow InfluxDB query paths and documented optimization directions for monitoring APIs and Agent query capabilities.",
+      },
+      {
+        name: "Unified Monitoring Query API for Cloud Management Platform",
+        tag: "Platform API / Multi-cluster Metrics Query",
+        tech: "Go · Prometheus · Telegraf · InfluxDB · Cluster Label",
+        bullets: [
+          "Developed unified monitoring APIs for CPU, memory, storage, and network traffic across multiple clusters and time ranges.",
+          "Used Telegraf Cluster Labels for multi-cluster filtering, aggregation, and structured responses, reducing frontend coupling to storage differences.",
+        ],
+        detail:
+          "Details: the API supports dashboards, troubleshooting, and future Agent tool integration by abstracting distributed Prometheus monitoring data into a unified platform capability.",
+      },
+      {
+        name: "AI Cloud Platform Toolchain Integration",
+        tag: "AI Infra / Research & Deployment",
+        tech: "Kubeflow · Volcano · Ray · vLLM · LMDeploy · Kubernetes",
+        bullets: [
+          "Researched and validated Kubeflow, Volcano, Ray, vLLM, and LMDeploy for training pipelines, batch scheduling, distributed computing, and inference serving.",
+          "Produced deployment validation and technical documentation to support AI cloud platform prototyping and future integration.",
+        ],
+        detail:
+          "Details: Kubeflow focused on training-task orchestration; Volcano / Ray focused on Queue, PodGroup, Gang Scheduling, multi-tenancy, and resource management; vLLM / LMDeploy focused on model serving, GPU-memory constraints, throughput, and deployment patterns.",
+      },
+    ],
+    previousTitle: "Previous Experience and Additions",
+    previous: [
+      {
+        company: "Digital consulting company",
+        role: "DevOps Intern",
+        date: "2023.10 - 2024.01",
+        text: "Maintained CI pipelines for connected-vehicle services, diagnosed build / service / environment issues, and configured Nginx mutual TLS plus a containerized test proxy.",
+      },
+      {
+        company: "Cloud computing and big data platform company",
+        role: "Cloud Computing Development Intern",
+        date: "2022.07 - 2023.10",
+        text: "Worked on cloud platform deployment development, automation scripts, multi-OS adaptation, Kubernetes troubleshooting, and AWS CloudFormation one-click launch for TDC.",
+      },
+    ],
+    extraTitle: "Additional Work",
+    extra: [
+      "Contributed to a Kubernetes heterogeneous-resource scheduler demo by researching graph search algorithms such as Dijkstra and Floyd.",
+      "Contributed to cloud platform security work around RBAC, Kata/gVisor, SBOM, signing/auditing, vulnerability scanning, and SLSA practices.",
+    ],
+  },
+} as const;
+
+const panels = Object.entries(resume) as Array<
+  [keyof typeof resume, (typeof resume)[keyof typeof resume]]
+>;
+---
+
+<Layout
+  title="王虎虎 / Mumong Wang - Resume"
+  description="王虎虎的在线简历，聚焦 AIOps Agent、LLM 应用工程化、云原生与可观测性平台。"
+  scrollSmooth
+>
+  <Header />
+  <main id="main-content" class="resume-shell" data-resume-page>
+    <div class="language-tabs" aria-label="Resume language">
+      <button
+        type="button"
+        class="language-tab is-active"
+        data-lang-toggle="zh"
+      >
+        中文
+      </button>
+      <button type="button" class="language-tab" data-lang-toggle="en">
+        English
+      </button>
+    </div>
+
+    {
+      panels.map(([lang, copy]) => (
+        <article
+          class="resume-panel"
+          data-lang-panel={lang}
+          hidden={lang !== "zh"}
+          aria-hidden={lang !== "zh"}
+        >
+          <section class="resume-page page-one">
+            <header class="resume-head">
+              <div>
+                <p class="resume-kicker">Online Resume</p>
+                <h1>{copy.name}</h1>
+                <p class="alt-name">{copy.altName}</p>
+              </div>
+              <div class="headline-box">
+                <strong>{copy.headline}</strong>
+                <span>
+                  {copy.location} · {copy.degree}
+                </span>
+              </div>
+            </header>
+
+            <p class="summary-text">{copy.summary}</p>
+
+            <div class="contact-line">
+              {copy.contact.map(item => (
+                <a
+                  href={item.href}
+                  target={item.href.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    item.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                >
+                  <span>{item.label}</span>
+                  {item.value}
+                </a>
+              ))}
+            </div>
+
+            <section class="section-block">
+              <h2>{copy.coreTitle}</h2>
+              <div class="core-grid">
+                {copy.core.map(item => (
+                  <div>
+                    <strong>{item[0]}</strong>
+                    <span>{item[1]}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section class="section-block">
+              <h2>{copy.currentTitle}</h2>
+              <div class="experience-item">
+                <div class="item-head">
+                  <strong>{copy.current.company}</strong>
+                  <time>{copy.current.date}</time>
+                </div>
+                <p class="item-role">{copy.current.role}</p>
+                <ul>
+                  {copy.current.bullets.map(item => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          </section>
+
+          <section class="resume-page page-two">
+            <div class="section-title-row">
+              <div>
+                <p class="resume-kicker">Selected Work</p>
+                <h2>{copy.projectsTitle}</h2>
+              </div>
+              <p>{copy.projectsNote}</p>
+            </div>
+
+            <div class="project-list">
+              {copy.projects.map(project => (
+                <details class="project-item">
+                  <summary>
+                    <span class="project-main">
+                      <strong>{project.name}</strong>
+                      <em>{project.tag}</em>
+                    </span>
+                    <span class="project-toggle">Details</span>
+                  </summary>
+                  <div class="project-body">
+                    <p class="tech-text">{project.tech}</p>
+                    <ul>
+                      {project.bullets.map(item => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                    <p class="detail-text">{project.detail}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section class="resume-page page-three">
+            <div class="two-column page-three-top">
+              <section class="section-block tight">
+                <h2>{copy.educationTitle}</h2>
+                {copy.education.map(item => (
+                  <div class="mini-row">
+                    <strong>{item[0]}</strong>
+                    <span>{item[1]}</span>
+                    <time>{item[2]}</time>
+                  </div>
+                ))}
+              </section>
+              <section class="section-block tight">
+                <h2>{copy.skillsTitle}</h2>
+                <div class="skill-list">
+                  {copy.skills.map(item => (
+                    <p>
+                      <strong>{item[0]}</strong>
+                      <span>{item[1]}</span>
+                    </p>
+                  ))}
+                </div>
+              </section>
+            </div>
+
+            <div class="section-title-row">
+              <div>
+                <p class="resume-kicker">Appendix</p>
+                <h2>{copy.previousTitle}</h2>
+              </div>
+              <button class="print-button" type="button" data-print-resume>
+                Print
+              </button>
+            </div>
+
+            <div class="appendix-grid">
+              {copy.previous.map(item => (
+                <div class="appendix-card">
+                  <div class="item-head">
+                    <strong>{item.company}</strong>
+                    <time>{item.date}</time>
+                  </div>
+                  <p class="item-role">{item.role}</p>
+                  <p>{item.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <section class="section-block tight">
+              <h2>{copy.extraTitle}</h2>
+              <ul class="compact-list">
+                {copy.extra.map(item => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </section>
+          </section>
+        </article>
+      ))
+    }
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .resume-shell {
+    --paper: #fffdf7;
+    --paper-soft: #f7f1e6;
+    --ink: #191817;
+    --muted: #67615a;
+    --line: #ded2bf;
+    --accent: #9c4f31;
+    --accent-soft: #f1dfd4;
+    --shadow: rgba(35, 28, 20, 0.12);
+    min-height: 100vh;
+    background: #eee7dc;
+    color: var(--ink);
+    padding: 28px 16px 64px;
+    font-family:
+      "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      sans-serif;
+  }
+
+  .language-tabs {
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+    display: flex;
+    width: max-content;
+    margin: 0 auto 18px;
+    gap: 4px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 253, 247, 0.92);
+    padding: 4px;
+    box-shadow: 0 10px 28px var(--shadow);
+    backdrop-filter: blur(14px);
+  }
+
+  .language-tab {
+    min-width: 82px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 12px;
+    font-weight: 800;
+  }
+
+  .language-tab.is-active {
+    background: var(--accent);
+    color: white;
+  }
+
+  .resume-panel[hidden] {
+    display: none !important;
+  }
+
+  .resume-page {
+    width: min(920px, 100%);
+    min-height: 1120px;
+    margin: 0 auto 22px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    padding: 42px 48px;
+    box-shadow: 0 22px 60px var(--shadow);
+  }
+
+  .page-three {
+    min-height: auto;
+  }
+
+  .resume-head,
+  .section-title-row,
+  .item-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .resume-kicker {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .resume-head h1 {
+    margin: 0;
+    font-size: 42px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+
+  .alt-name {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  .headline-box {
+    max-width: 360px;
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+    text-align: left;
+  }
+
+  .headline-box strong {
+    display: block;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+  .headline-box span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-weight: 750;
+  }
+
+  .summary-text {
+    margin: 26px 0 0;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+    color: #34312d;
+    font-size: 15.5px;
+    line-height: 1.78;
+  }
+
+  .contact-line {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .contact-line a {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper-soft);
+    padding: 9px 10px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-line span {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .section-block {
+    margin-top: 28px;
+  }
+
+  .section-block h2,
+  .section-title-row h2 {
+    margin: 0 0 12px;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 7px;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+  }
+
+  .section-title-row h2 {
+    border: 0;
+    padding: 0;
+    font-size: 24px;
+    letter-spacing: 0.02em;
+  }
+
+  .section-title-row > p {
+    max-width: 320px;
+    margin: 6px 0 0;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .core-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .core-grid div,
+  .appendix-card {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fffaf0;
+    padding: 12px;
+  }
+
+  .core-grid strong,
+  .skill-list strong,
+  .mini-row strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--ink);
+    font-weight: 900;
+  }
+
+  .core-grid span,
+  .mini-row span,
+  .mini-row time,
+  .skill-list span {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .experience-item ul,
+  .project-body ul,
+  .compact-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+
+  li {
+    margin: 5px 0;
+    line-height: 1.65;
+  }
+
+  .item-head strong {
+    font-size: 16px;
+  }
+
+  .item-head time {
+    flex: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .item-role {
+    margin: 4px 0 0;
+    color: var(--accent);
+    font-weight: 850;
+  }
+
+  .two-column,
+  .appendix-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 18px;
+  }
+
+  .page-three-top {
+    margin-bottom: 26px;
+  }
+
+  .page-three-top .section-block {
+    margin-top: 0;
+  }
+
+  .tight {
+    margin-top: 24px;
+  }
+
+  .mini-row + .mini-row,
+  .skill-list p + p {
+    margin-top: 10px;
+  }
+
+  .skill-list p,
+  .appendix-card p {
+    margin: 0;
+    line-height: 1.62;
+  }
+
+  .project-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .project-item {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fffaf0;
+  }
+
+  .project-item summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+    padding: 16px 18px;
+    list-style: none;
+  }
+
+  .project-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .project-main strong,
+  .project-main em {
+    display: block;
+  }
+
+  .project-main strong {
+    font-size: 17px;
+    font-style: normal;
+  }
+
+  .project-main em {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 13px;
+    font-style: normal;
+  }
+
+  .project-toggle,
+  .print-button {
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .project-item[open] .project-toggle {
+    background: var(--accent);
+    color: white;
+  }
+
+  .project-body {
+    border-top: 1px solid var(--line);
+    padding: 14px 18px 18px;
+    animation: detailsIn 180ms ease both;
+  }
+
+  .tech-text {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .detail-text {
+    margin: 12px 0 0;
+    border-left: 3px solid var(--line);
+    padding-left: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .appendix-card {
+    background: var(--paper-soft);
+  }
+
+  .appendix-card .item-head {
+    gap: 10px;
+  }
+
+  @keyframes detailsIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .resume-shell {
+      padding: 14px 8px 36px;
+    }
+
+    .language-tabs {
+      margin-bottom: 14px;
+    }
+
+    .language-tab {
+      min-width: 72px;
+      padding: 7px 10px;
+      font-size: 14px;
+    }
+
+    .resume-page {
+      min-height: auto;
+      margin-bottom: 14px;
+      padding: 22px 18px;
+    }
+
+    .resume-head,
+    .section-title-row,
+    .item-head {
+      display: grid;
+      gap: 12px;
+    }
+
+    .headline-box {
+      max-width: none;
+      border-left-width: 2px;
+      padding-left: 10px;
+    }
+
+    .two-column,
+    .appendix-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .core-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .core-grid div {
+      padding: 9px;
+    }
+
+    .core-grid span {
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .resume-head h1 {
+      font-size: 30px;
+      letter-spacing: 0.02em;
+    }
+
+    .resume-kicker {
+      margin-bottom: 6px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+
+    .alt-name {
+      margin-top: 6px;
+      font-size: 15px;
+    }
+
+    .headline-box strong {
+      font-size: 18px;
+    }
+
+    .summary-text {
+      margin-top: 18px;
+      padding: 12px 0;
+      font-size: 14.5px;
+      line-height: 1.68;
+    }
+
+    .contact-line {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .contact-line a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 9px;
+      font-size: 12px;
+    }
+
+    .contact-line span {
+      flex: 0 0 64px;
+      margin-bottom: 0;
+    }
+
+    .section-block h2,
+    .section-title-row h2 {
+      margin-bottom: 10px;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    .section-title-row h2 {
+      font-size: 20px;
+    }
+
+    .project-item summary {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .project-body {
+      padding: 12px 14px 14px;
+    }
+
+    .project-toggle {
+      width: max-content;
+    }
+  }
+
+  @media print {
+    :global(header),
+    :global(footer),
+    .language-tabs,
+    .print-button {
+      display: none !important;
+    }
+
+    .resume-shell {
+      background: white;
+      padding: 0;
+    }
+
+    .resume-panel[hidden] {
+      display: none !important;
+    }
+
+    .resume-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      break-after: page;
+    }
+
+    .resume-page:last-child {
+      break-after: auto;
+    }
+
+    .project-item:not([open]) .project-body {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-body {
+      animation: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    function initResume() {
+      const root = document.querySelector("[data-resume-page]");
+      if (!root || root.dataset.ready === "true") return;
+      root.dataset.ready = "true";
+
+      const panels = Array.from(root.querySelectorAll("[data-lang-panel]"));
+      const buttons = Array.from(root.querySelectorAll("[data-lang-toggle]"));
+
+      function setLang(lang) {
+        const nextLang = lang === "en" ? "en" : "zh";
+        panels.forEach(panel => {
+          const active = panel.getAttribute("data-lang-panel") === nextLang;
+          panel.hidden = !active;
+          panel.setAttribute("aria-hidden", active ? "false" : "true");
+        });
+        buttons.forEach(button => {
+          const active = button.getAttribute("data-lang-toggle") === nextLang;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      buttons.forEach(button => {
+        button.addEventListener("click", () => {
+          setLang(button.getAttribute("data-lang-toggle"));
+        });
+      });
+
+      root.querySelectorAll("[data-print-resume]").forEach(button => {
+        button.addEventListener("click", () => window.print());
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedLang =
+        params.get("lang") || window.location.hash.replace("#", "");
+      setLang(requestedLang === "en" ? "en" : "zh");
+    }
+
+    document.addEventListener("astro:page-load", initResume);
+    initResume();
+  })();
+</script>

@@ -1,0 +1,23 @@
+export const SITE = {
+  website: "https://blog.mumong.cn/",
+  author: "mumong",
+  profile: "https://github.com/mumong",
+  desc: "mumong 的个人博客，记录 AI Agent、效率工具、教程实践与持续发生的想法。",
+  title: "mumong's blog",
+  ogImage: "assets/images/AstroPaper-v3.png",
+  lightAndDarkMode: true,
+  postPerIndex: 6,
+  postPerPage: 8,
+  scheduledPostMargin: 15 * 60 * 1000,
+  showArchives: true,
+  showBackButton: true,
+  editPost: {
+    enabled: false,
+    text: "编辑页面",
+    url: "",
+  },
+  dynamicOgImage: true,
+  dir: "ltr",
+  lang: "zh",
+  timezone: "Asia/Shanghai",
+} as const;
