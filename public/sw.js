@@ -1,4 +1,4 @@
-const CACHE_VERSION = "blog-nav-v20260626-2";
+const CACHE_VERSION = "blog-nav-v20260709-anchao";
 const HTML_CACHE = `${CACHE_VERSION}-html`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const INITIAL_HTML_ROUTES = [
@@ -11,7 +11,7 @@ const INITIAL_HTML_ROUTES = [
   "/tags/",
   "/en/tags/",
 ];
-const HTML_CACHE_BYPASS_PREFIXES = ["/resume/", "/lab/"];
+const HTML_CACHE_BYPASS_PREFIXES = ["/resume/", "/lab/", "/anchao/"];
 
 function sameOrigin(url) {
   return url.origin === self.location.origin;
