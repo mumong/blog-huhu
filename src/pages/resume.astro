@@ -8,26 +8,30 @@ export const prerender = true;
 const resume = {
   zh: {
     label: "中文",
-    name: "王虎虎",
-    altName: "Mumong Wang",
+    name: "無門",
+    altName: "Wumen",
     headline: "Agent 开发工程师 / 大模型应用工程师",
     location: "北京",
     degree: "硕士学历",
     contact: [
       {
         label: "Email",
-        value: "z843425421@gmail.com",
-        href: "mailto:z843425421@gmail.com",
+        value: "mumongwang@gmail.com",
+        href: "mailto:mumongwang@gmail.com",
+      },
+      {
+        label: "QQ Mail",
+        value: "mumong@qq.com",
+        href: "mailto:mumong@qq.com",
+      },
+      {
+        label: "WeChat",
+        value: "mumong05",
       },
       {
         label: "GitHub",
         value: "github.com/mumong",
         href: "https://github.com/mumong",
-      },
-      {
-        label: "LinkedIn",
-        value: "linkedin.com/in/mumong",
-        href: "https://www.linkedin.com/in/mumong/",
       },
     ],
     summary:
@@ -64,8 +68,8 @@ const resume = {
     },
     educationTitle: "教育经历",
     education: [
-      ["上海师范大学", "硕士，电子信息", "2021.09 - 2024.06"],
-      ["西南交通大学（211）", "本科，电子信息科学与技术", "2017.09 - 2021.06"],
+      ["某高校", "硕士，电子信息", "2024 年毕业"],
+      ["某 211 高校", "本科，电子信息科学与技术", "2021 年毕业"],
     ],
     skillsTitle: "技能栈",
     skills: [
@@ -143,7 +147,7 @@ const resume = {
         company: "某云计算与大数据平台公司",
         role: "云计算开发实习生",
         date: "2022.07 - 2023.10",
-        text: "参与云平台产品部署开发、自动化脚本、多操作系统适配、Kubernetes 排障和技术支持；基于 AWS CloudFormation 实现 TDC 云上一键启动方案。",
+        text: "参与云平台产品部署开发、自动化脚本、多操作系统适配、Kubernetes 排障和技术支持；基于 AWS CloudFormation 实现云产品一键启动方案。",
       },
     ],
     extraTitle: "补充项目",
@@ -154,26 +158,30 @@ const resume = {
   },
   en: {
     label: "English",
-    name: "Mumong Wang",
-    altName: "Wang Huhu",
+    name: "Wumen",
+    altName: "無門",
     headline: "Agent Developer / LLM Application Engineer",
     location: "Beijing",
     degree: "Master's degree",
     contact: [
       {
         label: "Email",
-        value: "z843425421@gmail.com",
-        href: "mailto:z843425421@gmail.com",
+        value: "mumongwang@gmail.com",
+        href: "mailto:mumongwang@gmail.com",
+      },
+      {
+        label: "QQ Mail",
+        value: "mumong@qq.com",
+        href: "mailto:mumong@qq.com",
+      },
+      {
+        label: "WeChat",
+        value: "mumong05",
       },
       {
         label: "GitHub",
         value: "github.com/mumong",
         href: "https://github.com/mumong",
-      },
-      {
-        label: "LinkedIn",
-        value: "linkedin.com/in/mumong",
-        href: "https://www.linkedin.com/in/mumong/",
       },
     ],
     summary:
@@ -210,15 +218,11 @@ const resume = {
     },
     educationTitle: "Education",
     education: [
+      ["A university in China", "M.S. in Electronic Information", "Class of 2024"],
       [
-        "Shanghai Normal University",
-        "M.S. in Electronic Information",
-        "2021.09 - 2024.06",
-      ],
-      [
-        "Southwest Jiaotong University (Project 211)",
+        "A Project 211 university in China",
         "B.S. in Electronic Information Science and Technology",
-        "2017.09 - 2021.06",
+        "Class of 2021",
       ],
     ],
     skillsTitle: "Skills",
@@ -298,7 +302,7 @@ const resume = {
         company: "Cloud computing and big data platform company",
         role: "Cloud Computing Development Intern",
         date: "2022.07 - 2023.10",
-        text: "Worked on cloud platform deployment development, automation scripts, multi-OS adaptation, Kubernetes troubleshooting, and AWS CloudFormation one-click launch for TDC.",
+        text: "Worked on cloud platform deployment development, automation scripts, multi-OS adaptation, Kubernetes troubleshooting, and AWS CloudFormation one-click launch for a cloud product.",
       },
     ],
     extraTitle: "Additional Work",
@@ -315,8 +319,8 @@ const panels = Object.entries(resume) as Array<
 ---
 
 <Layout
-  title="王虎虎 / Mumong Wang - Resume"
-  description="王虎虎的在线简历，聚焦 AIOps Agent、LLM 应用工程化、云原生与可观测性平台。"
+  title="無門 / Wumen - Resume"
+  description="無門的在线简历，聚焦 AIOps Agent、LLM 应用工程化、云原生与可观测性平台。"
   scrollSmooth
 >
   <Header />
@@ -360,20 +364,27 @@ const panels = Object.entries(resume) as Array<
             <p class="summary-text">{copy.summary}</p>
 
             <div class="contact-line">
-              {copy.contact.map(item => (
-                <a
-                  href={item.href}
-                  target={item.href.startsWith("http") ? "_blank" : undefined}
-                  rel={
-                    item.href.startsWith("http")
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                >
-                  <span>{item.label}</span>
-                  {item.value}
-                </a>
-              ))}
+              {copy.contact.map(item =>
+                "href" in item ? (
+                  <a
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      item.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                  >
+                    <span>{item.label}</span>
+                    {item.value}
+                  </a>
+                ) : (
+                  <p>
+                    <span>{item.label}</span>
+                    {item.value}
+                  </p>
+                )
+              )}
             </div>
 
             <section class="section-block">
@@ -640,7 +651,9 @@ const panels = Object.entries(resume) as Array<
     margin-top: 14px;
   }
 
-  .contact-line a {
+  .contact-line a,
+  .contact-line p {
+    margin: 0;
     min-width: 0;
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -967,7 +980,8 @@ const panels = Object.entries(resume) as Array<
       gap: 6px;
     }
 
-    .contact-line a {
+    .contact-line a,
+    .contact-line p {
       display: flex;
       align-items: center;
       gap: 10px;

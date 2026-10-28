@@ -31,9 +31,8 @@ title: "About"
 ## A few real links
 
 - GitHub: <https://github.com/mumong>
-- LinkedIn: <https://www.linkedin.com/in/mumong/>
-- Email: <mailto:z843425421@gmail.com>
-- Backup email: <mailto:843425421@qq.com>
+- Email: <mailto:mumongwang@gmail.com>
+- Backup email: <mailto:mumong@qq.com>
 
 ## A note
 

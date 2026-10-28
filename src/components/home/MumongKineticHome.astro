@@ -37,59 +37,25 @@ type Props = {
 const { initialLang = "zh", posts = [] } = Astro.props;
 
 const marqueeItems: ShowcaseMedia[] = [
-  {
-    label: "AIOps Diagnosis",
-    src: "/portfolio/cases/aiops-diagnosis-report.webp",
-  },
-  {
-    label: "Prometheus Evidence",
-    src: "/portfolio/cases/aiops-prometheus-session.webp",
-  },
-  { label: "Agent Flow", src: "/portfolio/cases/aiops-agent-flow.webp" },
-  {
-    label: "Runbook Approval",
-    src: "/portfolio/cases/aiops-diagnosis-report.webp",
-  },
-  {
-    label: "Tool Calling",
-    src: "/portfolio/cases/aiops-prometheus-session.webp",
-  },
-  {
-    label: "Grafana Pod",
-    src: "/portfolio/cases/observability-grafana-pod.webp",
-  },
-  {
-    label: "K8s Pods",
-    src: "/portfolio/cases/observability-kubectl-pods.webp",
-  },
-  {
-    label: "Hermes PPT",
-    src: "/portfolio/cases/hermes-ppt-workflow-stages.webp",
-  },
-  {
-    label: "Observability",
-    src: "/portfolio/cases/observability-grafana-pod.webp",
-  },
-  {
-    label: "Agent Tasks",
-    src: "/portfolio/cases/hermes-agent-task-board.webp",
-  },
-  {
-    label: "Quality Gate",
-    src: "/portfolio/cases/hermes-quality-gate.webp",
-  },
-  {
-    label: "Metrics",
-    src: "/portfolio/cases/observability-kubectl-pods.webp",
-  },
+  { label: "安巢 · 对话推荐", src: "/portfolio/cases/anchao-chat.webp" },
+  { label: "無門職言 · 岗位", src: "/portfolio/cases/wumen-job-board.webp" },
+  { label: "MedBridge · 首页", src: "/portfolio/cases/medbridge-home.webp" },
+  { label: "AIOps · 诊断报告", src: "/portfolio/cases/aiops-diagnosis-report.webp" },
+  { label: "MedBridge · 运营后台", src: "/portfolio/cases/medbridge-ops-visit-day.webp" },
+  { label: "Hermes · 任务看板", src: "/portfolio/cases/hermes-agent-task-board.webp" },
+  { label: "安巢 · 证据卡", src: "/portfolio/cases/anchao-evidence-card.webp" },
+  { label: "無門職言 · 岗位溯源", src: "/portfolio/cases/wumen-job-truth.webp" },
+  { label: "MedBridge · 看诊流程", src: "/portfolio/cases/medbridge-how.webp" },
+  { label: "MedBridge · 报价", src: "/portfolio/cases/medbridge-estimate.webp" },
+  { label: "Grafana · Pod", src: "/portfolio/cases/observability-grafana-pod.webp" },
+  { label: "AIOps · Prometheus", src: "/portfolio/cases/aiops-prometheus-session.webp" },
 ];
 
 const navItems = [
+  ["Works", "作品", "#projects"],
+  ["Methods", "方法", "#capabilities"],
   ["About", "关于", "#about"],
-  ["Capabilities", "能力", "#capabilities"],
-  ["Projects", "项目", "#projects"],
-  ["Articles", "文章", "#articles"],
-  ["Resume", "简历", "#resume"],
+  ["Notes", "文章", "#articles"],
   ["Contact", "联系", "#contact"],
 ];
 
@@ -103,198 +69,280 @@ const marqueeRowB = [
   ...marqueeItems.slice(6),
   ...marqueeItems.slice(6),
 ];
-const mediaItems = (items: ShowcaseMedia[]) => items;
 
 const aboutTextZh =
-  "我关注 AI Agent 如何进入真实工作流。从需求拆解、上下文工程、工具调用到结构化输出，让 AI 不只回答问题，而是完成任务、沉淀流程、提升效率。";
+  "我是無門，程序员，云原生和运维出身。这一年我把遇到的真问题一件件交给 Agent：排查故障、找房、找工作、陪外国人看病。有的开源了，有的做到一半停了，都摆在这里。比起结论，我更想让你看到它们是怎么被拆开、跑起来、被检查的。";
 const aboutTextEn =
-  "I care about how AI Agents enter real workflows. From need analysis and context engineering to tool use and structured output, the goal is not better answers, but repeatable work.";
+  "I'm Wumen, a programmer from cloud-native and ops. This year I handed real problems to agents one by one: incident triage, renting, hiring, medical escort for foreigners. Some are open source, some stopped halfway. They are all here, with how they were taken apart, run, and checked.";
 
 const capabilities = [
   {
-    name: "Workflow Design",
-    titleZh: "业务流程拆解",
-    titleEn: "Workflow Decomposition",
+    name: "例：Hermes PPT 质量门控",
+    titleZh: "先写验收标准，再动手",
+    titleEn: "Write the acceptance check first",
     textZh:
-      "从真实需求出发，识别重复动作、判断节点、信息路径和最终交付物，把复杂任务拆成 Agent 可以执行的流程。",
+      "动手前先写清楚\"怎样算做完\"。做 PPT 的流水线里，每一步都有评审关，不过关就返工，速度交给生成器，靠评审关保证质量。",
     textEn:
-      "Start from a real need, map repeated actions, decision points, information paths, and deliverables, then turn complex work into executable Agent flows.",
+      "Define \"done\" before building. In the PPT pipeline every stage has a review gate; speed comes from generation, certainty from the gates.",
   },
   {
-    name: "Agent Building",
-    titleZh: "Agent 工作流构建",
-    titleEn: "Agent Workflow Building",
+    name: "例：MedBridge 报价与确认",
+    titleZh: "AI 起草，人拍板",
+    titleEn: "AI drafts, a human decides",
     textZh:
-      "设计 Agent 的角色边界、工具路径、执行步骤、Handoff 机制和结构化输出，让 Agent 能稳定完成具体任务。",
+      "Agent 当场给出逐项报价，但价格和时间要协调员确认后才锁定；它不给医疗建议，急症直接指引打 120。",
     textEn:
-      "Design agent boundaries, tool paths, execution steps, handoff mechanisms, and structured outputs so agents can complete specific work reliably.",
+      "The agent quotes on the spot, but price and time lock only after a coordinator confirms; it gives no medical advice and sends emergencies to 120.",
   },
   {
-    name: "Context Engineering",
-    titleZh: "上下文工程",
-    titleEn: "Context Engineering",
+    name: "例：AIOps 诊断报告",
+    titleZh: "结论要能追到证据",
+    titleEn: "Every conclusion traces to evidence",
     textZh:
-      "围绕任务目标组织指标、日志、事件、Runbooks、历史案例和工具结果，让 Agent 基于证据分析。",
+      "Agent 的判断要能追到日志、指标或原文页码。故障诊断报告里每条结论都挂着它用到的那条证据。",
     textEn:
-      "Organize metrics, logs, events, runbooks, historical cases, and tool results around the task, so analysis is evidence-based.",
+      "Agent judgments must point back to logs, metrics, or a page number. Each line of the incident report carries the evidence it used.",
   },
   {
-    name: "Observability",
-    titleZh: "可观测性底座",
-    titleEn: "Observability Base",
+    name: "例：無門 wumen CLI",
+    titleZh: "一份能力，多个入口",
+    titleEn: "One capability, many entry points",
     textZh:
-      "串联 Metrics、Logging、Tracing 与工具调用，为 Agent 分析真实系统提供稳定的数据基础。",
+      "同一套逻辑同时做成网页、MCP 和命令行，人能用，别的 Agent 也能直接调用。",
     textEn:
-      "Connect metrics, logging, tracing, and tool calls to provide a stable data base for agents working with real systems.",
-  },
-  {
-    name: "AI Productivity",
-    titleZh: "AI 工具提效",
-    titleEn: "AI Productivity",
-    textZh:
-      "使用 Codex 和 Agent 工具改造日常工作流，将 PPT、视频、网页、简历和材料生成变成可复用流程。",
-    textEn:
-      "Use Codex and agent tools to reshape everyday work, turning slides, video, websites, resumes, and documents into reusable workflows.",
+      "The same logic ships as web UI, MCP server, and CLI, usable by people and callable by other agents.",
   },
 ];
 
+// 只放可核实的事实，口径写在 note 里
 const aboutStats = [
   {
-    valueZh: "450",
-    valueEn: "450",
-    labelZh: "Agent 运行",
-    labelEn: "Agent runs",
-    noteZh: "从实验到可复用流程",
-    noteEn: "from experiments to repeatable workflows",
+    valueZh: "6",
+    valueEn: "6",
+    labelZh: "个 Agent 项目",
+    labelEn: "agent projects",
+    noteZh: "2026 年做的，含做到一半的",
+    noteEn: "built in 2026, unfinished ones included",
   },
   {
-    valueZh: "20 亿+",
-    valueEn: "2B+",
-    labelZh: "Token",
-    labelEn: "tokens",
-    noteZh: "用于真实任务拆解与生成",
-    noteEn: "processed through real task work",
+    valueZh: "2",
+    valueEn: "2",
+    labelZh: "个开源仓库",
+    labelEn: "open-source repos",
+    noteZh: "AIOps Agent、可观测底座",
+    noteEn: "AIOps agent, observability base",
   },
   {
-    valueZh: "3",
-    valueEn: "3",
-    labelZh: "工作流",
-    labelEn: "workflows",
-    noteZh: "AIOps / 可观测性 / 内容生产",
-    noteEn: "AIOps, observability, and content systems",
+    valueZh: "4",
+    valueEn: "4",
+    labelZh: "个真实场景",
+    labelEn: "real-world domains",
+    noteZh: "运维、招聘、租房、医疗",
+    noteEn: "ops, hiring, renting, healthcare",
   },
   {
-    valueZh: "10+",
-    valueEn: "10+",
-    labelZh: "笔记",
-    labelEn: "notes",
-    noteZh: "沉淀为公开文章和方法",
-    noteEn: "turned into public notes and methods",
+    valueZh: "10",
+    valueEn: "10",
+    labelZh: "篇实践笔记",
+    labelEn: "field notes",
+    noteZh: "快照 2026-10",
+    noteEn: "as of Oct 2026",
   },
 ];
 
+// featured 进卡片堆叠，其余进下方网格。状态只用：开源 / MVP / 实验 / 做到一半
 const projects = [
   {
-    name: "AIOps Agent",
+    name: "AIOps 故障诊断 Agent",
     type: "AI Agent / AIOps",
-    oneLineZh: "自动分析 Pod 异常，生成结构化运维文档。",
-    oneLineEn:
-      "Analyze Pod incidents and produce structured operations reports.",
+    featured: true,
+    statusZh: "开源",
+    statusEn: "Open source",
+    oneLineZh: "Pod 出了问题，Agent 自己去查，带着证据写报告。",
+    oneLineEn: "When a Pod breaks, the agent investigates and reports with evidence.",
     textZh:
-      "面向 Kubernetes Pod 异常场景，Agent 自动调用工具获取状态、日志、事件和指标，结合 Runbooks 构建证据链，帮助运维人员快速缩小问题范围。",
+      "面向 Kubernetes 的 Pod 异常。Agent 自动拉状态、日志、事件和指标，对照 Runbook 一步步缩小范围，最后交一份每条结论都挂着证据的诊断报告。",
     textEn:
-      "For Kubernetes Pod incidents, the agent calls tools for status, logs, events, and metrics, then combines runbooks into an evidence chain.",
-    tags: ["AIOps", "Kubernetes", "MCP", "Runbooks", "Tool Calling", "Eval"],
-    images: mediaItems([
-      {
-        label: "Diagnosis Report",
-        src: "/portfolio/cases/aiops-diagnosis-report.webp",
-      },
-      {
-        label: "Prometheus Evidence",
-        src: "/portfolio/cases/aiops-prometheus-session.webp",
-      },
-      {
-        label: "Agent Flow",
-        src: "/portfolio/cases/aiops-agent-flow.webp",
-        fit: "contain",
-      },
-    ]),
+      "For Kubernetes Pod incidents, the agent pulls status, logs, events, and metrics, follows runbooks to narrow things down, and writes a report where every conclusion carries its evidence.",
+    featuresZh: [
+      "自动调用工具采集状态、日志、事件和指标",
+      "对照 Runbook 推理，形成证据链",
+      "输出结构化诊断报告，配评估集测效果",
+    ],
+    featuresEn: [
+      "Collects status, logs, events, and metrics via tools",
+      "Reasons against runbooks into an evidence chain",
+      "Writes structured reports, measured with an eval set",
+    ],
+    images: [
+      { label: "诊断报告", src: "/portfolio/cases/aiops-diagnosis-report.webp" },
+      { label: "Prometheus 取证", src: "/portfolio/cases/aiops-prometheus-session.webp" },
+      { label: "Agent 流程", src: "/portfolio/cases/aiops-agent-flow.webp", fit: "contain" as const },
+    ],
     href: "https://github.com/mumong/aiops-pod",
     articleHref: "/posts/aiops-agent-architecture/",
     cta: "GitHub",
   },
   {
-    name: "Observability Base",
-    type: "Cloud Native / Observability",
-    oneLineZh: "把 Metrics、Logging、Tracing 串成统一可观测底座。",
-    oneLineEn:
-      "Connect metrics, logging, and tracing into one evidence system.",
+    name: "MedBridge · 外籍患者陪诊",
+    type: "AI Agent / 医疗服务",
+    featured: true,
+    statusZh: "MVP",
+    statusEn: "MVP",
+    oneLineZh: "帮来北京看病的外国人搞清楚怎么看、要花多少钱，再有真人陪着去。",
+    oneLineEn: "Helps foreigners in Beijing see a doctor: what to do, what it costs, and a person to go with them.",
     textZh:
-      "将可观测性组件通过 Helm 统一部署，打通采集、存储、查询和可视化链路，为 AIOps Agent 提供真实系统数据基础。",
+      "前台是中英双语的咨询 Agent，后台是给协调员用的履约系统：从报价、预约、就诊当天的节点通知，到就诊小结和评价，一单从头跑到尾。咨询和履约一期都做完了，陪诊师名单还是占位，没上线。",
     textEn:
-      "Deploy observability components with Helm and connect collection, storage, query, and visualization for real AIOps data.",
-    tags: ["Helm", "Prometheus", "Grafana", "Metrics", "Logging", "Tracing"],
-    images: mediaItems([
-      {
-        label: "Kubernetes Pods",
-        src: "/portfolio/cases/observability-kubectl-pods.webp",
-      },
-      {
-        label: "Evidence System",
-        src: "/portfolio/project-observe.svg",
-        fit: "contain",
-      },
-      {
-        label: "Grafana Pod Dashboard",
-        src: "/portfolio/cases/observability-grafana-pod.webp",
-      },
-    ]),
+      "A bilingual chat agent up front and a fulfilment console behind it: quote, booking, visit-day updates, visit summary, and review, one order end to end. Chat and phase-one fulfilment are done; the escort roster is still a placeholder.",
+    featuresZh: [
+      "对话采集就医需求，当场给逐项透明报价",
+      "运营后台管预约、就诊当天节点和就诊小结",
+      "就诊后收评价，发布前自动去掉隐私信息",
+      "中英双语，急症指引 120，不给医疗建议",
+    ],
+    featuresEn: [
+      "Collects needs in chat and quotes line by line",
+      "Ops console for booking, visit-day steps, and summaries",
+      "Collects reviews and strips private details before publishing",
+      "Bilingual, points emergencies to 120, gives no medical advice",
+    ],
+    images: [
+      { label: "首页与咨询", src: "/portfolio/cases/medbridge-home.webp" },
+      { label: "逐项报价", src: "/portfolio/cases/medbridge-estimate.webp" },
+      { label: "运营后台 · 就诊当天", src: "/portfolio/cases/medbridge-ops-visit-day.webp" },
+      { label: "看诊流程说明", src: "/portfolio/cases/medbridge-how.webp" },
+      { label: "可去的医院", src: "/portfolio/cases/medbridge-hospitals.webp" },
+      { label: "就诊评价", src: "/portfolio/cases/medbridge-review.webp" },
+    ],
+    href: "",
+    articleHref: "",
+    cta: "",
+  },
+  {
+    name: "無門職言 · AI 人才市场",
+    type: "AI 产品 / 招聘",
+    featured: true,
+    statusZh: "做到一半",
+    statusEn: "Paused halfway",
+    oneLineZh: "让岗位说真话，让候选人用作品说话。",
+    oneLineEn: "Job posts that tell the truth, candidates who show real work.",
+    textZh:
+      "候选人优先的招聘平台。岗位信息逐字段标出来源是否已确认；候选人用作品证据建档；企业承诺审核容量，按时限给真人回应。本地产品闭环已打通，结算和获客没做，停在上线前。",
+    textEn:
+      "A candidate-first hiring market. Every job field shows whether its source is confirmed; candidates build profiles from work evidence; employers commit to review capacity and reply on time. The local loop works; billing and growth were not built.",
+    featuresZh: [
+      "岗位信息逐字段溯源，已确认和待确认分开标",
+      "候选人用作品证据建档，本人确认后才对外",
+      "同一套能力同时提供网页、MCP 和命令行",
+    ],
+    featuresEn: [
+      "Field-by-field sourcing on every job post",
+      "Evidence-based profiles, shared only after the owner confirms",
+      "Same capabilities as web UI, MCP server, and CLI",
+    ],
+    images: [
+      { label: "岗位列表", src: "/portfolio/cases/wumen-job-board.webp" },
+      { label: "岗位事实溯源", src: "/portfolio/cases/wumen-job-truth.webp" },
+    ],
+    href: "",
+    articleHref: "",
+    cta: "",
+  },
+  {
+    name: "安巢 · 北京租房 Agent",
+    type: "AI Agent / 生活",
+    featured: true,
+    statusZh: "MVP",
+    statusEn: "MVP",
+    oneLineZh: "一句话说需求，按实测通勤给你挑房，坑也摆出来。",
+    oneLineEn: "Say what you need; it ranks homes by real commute and shows the catches.",
+    textZh:
+      "说出预算、公司位置和通勤底线，Agent 用高德实测通勤筛房源，每套房亮出命中项和风险提示。本地闭环跑通，房源用的是样例池，没接真实平台。",
+    textEn:
+      "Give your budget, office, and commute limit; the agent filters listings by real map-API commute times and shows hits and risks for each. Runs end to end locally on a sample listing pool.",
+    featuresZh: [
+      "一句话说需求，按实测通勤和证据排序",
+      "每套房列出命中项和风险，不藏坑",
+      "记住并可纠正你的偏好，一键生成顾问交接单",
+    ],
+    featuresEn: [
+      "Plain-language needs, ranked by measured commute and evidence",
+      "Every listing shows its hits and its risks",
+      "Remembers your taste, editable, with a one-click handoff",
+    ],
+    images: [
+      { label: "对话与推荐", src: "/portfolio/cases/anchao-chat.webp" },
+      { label: "房源证据卡", src: "/portfolio/cases/anchao-evidence-card.webp" },
+    ],
+    href: "",
+    articleHref: "",
+    cta: "",
+  },
+  {
+    name: "Hermes PPT 流水线",
+    type: "多 Agent / 内容生产",
+    featured: false,
+    statusZh: "实验",
+    statusEn: "Experiment",
+    oneLineZh: "把做 PPT 拆成可验收、可返工的多 Agent 流程。",
+    oneLineEn: "Slide-making split into a reviewable, reworkable multi-agent flow.",
+    textZh: "",
+    textEn: "",
+    featuresZh: [
+      "需求、规格、调研、设计、评审、交付拆成任务",
+      "每步过质量门，不过关就返工",
+      "全程录成了一条视频",
+    ],
+    featuresEn: [
+      "Intake, spec, research, design, review, delivery as tasks",
+      "Quality gate at every step, rework on failure",
+      "The whole run is recorded on video",
+    ],
+    images: [
+      { label: "流程阶段", src: "/portfolio/cases/hermes-ppt-workflow-stages.webp" },
+      { label: "任务看板", src: "/portfolio/cases/hermes-agent-task-board.webp" },
+    ],
+    href: "",
+    articleHref: "/posts/hermes-ppt-workflow/",
+    cta: "相关文章",
+  },
+  {
+    name: "可观测性底座",
+    type: "云原生 / 可观测性",
+    featured: false,
+    statusZh: "开源",
+    statusEn: "Open source",
+    oneLineZh: "把指标、日志、链路串成一套，给 Agent 提供真实数据。",
+    oneLineEn: "Metrics, logs, and traces in one stack, feeding agents real data.",
+    textZh: "",
+    textEn: "",
+    featuresZh: [
+      "Helm 一键部署采集、存储、查询、可视化",
+      "Metrics / Logging / Tracing 打通",
+      "是 AIOps Agent 的数据底座",
+    ],
+    featuresEn: [
+      "One Helm install for collection, storage, query, dashboards",
+      "Metrics, logging, and tracing connected",
+      "The data foundation for the AIOps agent",
+    ],
+    images: [
+      { label: "Grafana", src: "/portfolio/cases/observability-grafana-pod.webp" },
+      { label: "集群", src: "/portfolio/cases/observability-kubectl-pods.webp" },
+    ],
     href: "https://github.com/mumong/Observility",
     articleHref: "/posts/observability-platform-research/",
     cta: "GitHub",
   },
-  {
-    name: "Hermes PPT Automation",
-    type: "HTML PPT / Multi-Agent",
-    oneLineZh: "把 PPT 创作拆成可验收、可返工的 Agent 流程。",
-    oneLineEn:
-      "Turn PPT creation into a reviewable, repeatable agent workflow.",
-    textZh:
-      "围绕 HTML PPT 制作，把需求、规格、调研、设计、评审、返工、交付拆成明确任务，让速度来自生成器，确定性来自质量门控。",
-    textEn:
-      "For HTML slide decks, Hermes splits intake, spec, research, design, review, rework, and package into explicit agent tasks with review gates.",
-    tags: [
-      "Hermes",
-      "HTML PPT",
-      "Multi-Agent",
-      "Review Gate",
-      "Workflow",
-      "Automation",
-    ],
-    images: mediaItems([
-      {
-        label: "PPT Workflow Stages",
-        src: "/portfolio/cases/hermes-ppt-workflow-stages.webp",
-      },
-      {
-        label: "Quality Gate",
-        src: "/portfolio/cases/hermes-quality-gate.webp",
-      },
-      {
-        label: "Agent Task Board",
-        src: "/portfolio/cases/hermes-agent-task-board.webp",
-      },
-    ]),
-    href: "",
-    articleHref: "/posts/hermes-ppt-workflow/",
-    cta: "Read Article",
-  },
 ];
+
+const featuredProjects = projects.filter(project => project.featured);
+const moreProjects = projects.filter(project => !project.featured);
 
 const charsZh = Array.from(aboutTextZh);
 const charsEn = Array.from(aboutTextEn);
-const postItems = posts.slice(0, 6);
+const postItems = posts.slice(0, 3);
 const resumeHrefZh = "/resume/";
 const resumeHrefEn = "/resume/?lang=en";
 const allPostsHref = initialLang === "en" ? "/en/posts/" : "/posts/";
@@ -329,16 +377,14 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
     data-y="-18"
   >
     <a class="brand-mark" href="/">
-      <span>HU</span>
-      <small>Workflow Lab</small>
+      <span>無</span>
+      <small>無門 · Workspace</small>
     </a>
     <div class="nav-links">
       {
         navItems.map(([en, zh, href]) => (
           <a
             href={href}
-            data-contact-open={href === "#contact" ? "" : undefined}
-            aria-haspopup={href === "#contact" ? "dialog" : undefined}
           >
             <span class="lang-en">{en}</span>
             <span class="lang-zh">{zh}</span>
@@ -360,12 +406,14 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
   <main>
     <section class="kinetic-hero" id="top" aria-labelledby="kinetic-title">
       <div class="hero-heading-wrap" data-reveal data-y="46" data-delay="110">
-        <p class="hero-kicker">AI Agent / Workflow / Evidence</p>
-        <h1 id="kinetic-title" class="hero-heading">Hi, i'm mumong</h1>
-        <p class="hero-subtitle">
-          <span class="lang-en">Build useful AI workflows.</span>
-          <span class="lang-zh">把 AI Agent 落到真实工作流里。</span>
+        <p class="hero-kicker">
+          <span class="lang-en">Hi, I'm Wumen. Welcome to my workspace.</span>
+          <span class="lang-zh">你好，我是無門。欢迎来到我的 workspace。</span>
         </p>
+        <h1 id="kinetic-title" class="hero-heading">
+          <span class="lang-en">Have an idea?<br />Let AI finish it.</span>
+          <span class="lang-zh">想到一件事，<br />就让 AI<br />把它做完。</span>
+        </h1>
       </div>
 
       <div
@@ -377,59 +425,26 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
       >
         <img
           src="/portfolio/avatar-mumong.webp"
-          alt="Mumong portrait"
+          alt="無門的头像"
           loading="eager"
           decoding="async"
         />
-        <div class="visual-panel visual-panel-left">
-          <span>Input</span>
-          <strong>Real Needs</strong>
-        </div>
-        <div class="visual-panel visual-panel-right">
-          <span>Output</span>
-          <strong>Reusable Flow</strong>
-        </div>
       </div>
 
       <div class="hero-bottom">
-        <p data-reveal data-y="24" data-delay="260">
-          <span class="lang-en">From real needs to reusable AI workflows.</span>
-          <span class="lang-zh"
-            >拆解业务流程，连接工具、数据与知识库，让 AI 从 Demo
-            变成可复用的生产力。</span
+        <div class="hero-ctas" data-reveal data-y="24" data-delay="420">
+          <a class="contact-button" href="#projects">
+            <span class="lang-en">See what I built</span>
+            <span class="lang-zh">看看我做过什么</span>
+          </a>
+          <a
+            class="hero-text-link"
+            href="#contact"
           >
-        </p>
-        <a
-          class="contact-button"
-          href="#contact"
-          data-contact-open
-          aria-haspopup="dialog"
-          data-reveal
-          data-y="24"
-          data-delay="420"
-        >
-          <span class="lang-en">Contact Me</span>
-          <span class="lang-zh">联系合作</span>
-        </a>
-      </div>
-
-      <div
-        class="hero-tags"
-        aria-label="Focus tags"
-        data-reveal
-        data-y="18"
-        data-delay="520"
-      >
-        {
-          [
-            "AI Agent",
-            "AIOps",
-            "Observability",
-            "Codex",
-            "Workflow",
-            "Automation",
-          ].map(tag => <span>{tag}</span>)
-        }
+            <span class="lang-en">Contact me</span>
+            <span class="lang-zh">联系我</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -439,11 +454,10 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
       data-scroll-marquee
     >
       <div class="marquee-heading" data-reveal data-y="28">
-        <p>Selected Experiments</p>
+        <p>Workspace</p>
         <span>
-          <span class="lang-en">Real experiments from AI workflow practice</span
-          >
-          <span class="lang-zh">一些真实的 AI 工作流实践</span>
+          <span class="lang-en">Screens from things I actually built</span>
+          <span class="lang-zh">桌面上摊开的，都是真做过的东西</span>
         </span>
       </div>
       <div class="marquee-track" data-marquee-row="right">
@@ -535,7 +549,8 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
       <div class="about-inner">
         <p class="section-kicker" data-reveal data-y="22">About</p>
         <h2 class="section-title gradient-title" data-reveal data-y="34">
-          About Me
+          <span class="lang-en">About me</span>
+          <span class="lang-zh">关于我</span>
         </h2>
         <p
           class="animated-copy lang-zh"
@@ -566,8 +581,204 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
       </div>
     </section>
 
+    <section class="projects-section" id="projects">
+      <div class="projects-heading">
+        <p class="section-kicker" data-reveal data-y="22">Works</p>
+        <h2 class="section-title gradient-title" data-reveal data-y="36">
+          <span class="lang-en">Things I built</span>
+          <span class="lang-zh">做过的东西</span>
+        </h2>
+        <p class="projects-lead" data-reveal data-y="24" data-delay="90">
+          <span class="lang-en"
+            >Each one is labelled honestly: open source, MVP, experiment, or
+            paused halfway.</span
+          >
+          <span class="lang-zh"
+            >每个都标了实际状态：开源、MVP、实验，或者做到一半停了。</span
+          >
+        </p>
+      </div>
+      <div class="project-stack" data-sticky-stack>
+        {
+          featuredProjects.map((project, index) => (
+            <article
+              class="project-card"
+              data-edge-card
+              data-shape-blur-card
+              style={`--card-index:${index}; --card-total:${featuredProjects.length};`}
+            >
+              <ShapeBlur
+                className="shape-blur-edge project-shape-blur-edge"
+                shapeSize={1.0}
+                roundness={0.18}
+                borderSize={0.014}
+                circleSize={0.24}
+                circleEdge={0.42}
+              />
+              <header>
+                <strong>{String(index + 1).padStart(2, "0")}</strong>
+                <div>
+                  <span>
+                    {project.type}
+                    <em class="project-status">
+                      <span class="lang-en">{project.statusEn}</span>
+                      <span class="lang-zh">{project.statusZh}</span>
+                    </em>
+                  </span>
+                  <h3>{project.name}</h3>
+                  <p>
+                    <span class="lang-en">{project.oneLineEn}</span>
+                    <span class="lang-zh">{project.oneLineZh}</span>
+                  </p>
+                </div>
+                {project.href ? (
+                  <a href={project.href} target="_blank" rel="noreferrer">
+                    {project.cta}
+                  </a>
+                ) : project.articleHref ? (
+                  <a href={project.articleHref}>{project.cta}</a>
+                ) : null}
+              </header>
+              <div class="project-body">
+                <div class="project-copy">
+                  <p>
+                    <span class="lang-en">{project.textEn}</span>
+                    <span class="lang-zh">{project.textZh}</span>
+                  </p>
+                  <ul class="project-features">
+                    {project.featuresZh.map((feature, i) => (
+                      <li>
+                        <span class="lang-en">{project.featuresEn[i]}</span>
+                        <span class="lang-zh">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="project-links">
+                    {project.articleHref && (
+                      <a href={project.articleHref}>
+                        <span class="lang-en">Article</span>
+                        <span class="lang-zh">相关文章</span>
+                      </a>
+                    )}
+                    {project.href && project.cta === "GitHub" && (
+                      <a href={project.href} target="_blank" rel="noreferrer">
+                        GitHub
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <div
+                  class:list={[
+                    "project-media",
+                    project.images.length === 2 && "is-pair",
+                    project.images.length > 3 && "is-gallery",
+                  ]}
+                >
+                  {project.images.map(image => (
+                    <button
+                      class:list={[
+                        "project-media-item",
+                        "media-preview-trigger",
+                        image.fit === "contain" && "is-contain",
+                      ]}
+                      type="button"
+                      data-media-preview
+                      data-preview-src={image.src}
+                      data-preview-title={`${project.name} / ${image.label}`}
+                      aria-label={`Open ${project.name} ${image.label}`}
+                    >
+                      <img
+                        src={image.src}
+                        alt={`${project.name} ${image.label}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <div class="project-more">
+        <p class="project-more-title" data-reveal data-y="22">
+          <span class="lang-en">More experiments</span>
+          <span class="lang-zh">还做过这些</span>
+        </p>
+        <div class="project-more-grid">
+          {
+            moreProjects.map((project, index) => (
+              <article
+                class="project-mini"
+                data-reveal
+                data-y="30"
+                data-delay={index * 80}
+              >
+                <button
+                  class="project-mini-media media-preview-trigger"
+                  type="button"
+                  data-media-preview
+                  data-preview-src={project.images[0].src}
+                  data-preview-title={`${project.name} / ${project.images[0].label}`}
+                  aria-label={`查看 ${project.name} 截图`}
+                >
+                  <img
+                    src={project.images[0].src}
+                    alt={`${project.name} ${project.images[0].label}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+                <div class="project-mini-body">
+                  <span class="project-mini-type">
+                    {project.type}
+                    <em class="project-status">
+                      <span class="lang-en">{project.statusEn}</span>
+                      <span class="lang-zh">{project.statusZh}</span>
+                    </em>
+                  </span>
+                  <h3>{project.name}</h3>
+                  <p>
+                    <span class="lang-en">{project.oneLineEn}</span>
+                    <span class="lang-zh">{project.oneLineZh}</span>
+                  </p>
+                  <ul class="project-features">
+                    {project.featuresZh.map((feature, i) => (
+                      <li>
+                        <span class="lang-en">{project.featuresEn[i]}</span>
+                        <span class="lang-zh">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {(project.href || project.articleHref) && (
+                    <div class="project-mini-links">
+                      {project.articleHref && (
+                        <a href={project.articleHref}>
+                          <span class="lang-en">Article</span>
+                          <span class="lang-zh">相关文章</span>
+                        </a>
+                      )}
+                      {project.href && (
+                        <a href={project.href} target="_blank" rel="noreferrer">
+                          GitHub
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
     <section class="capabilities-section" id="capabilities">
-      <h2 data-reveal data-y="36">Capabilities</h2>
+      <h2 data-reveal data-y="36">
+        <span class="lang-en">How I work</span>
+        <span class="lang-zh">我怎么做事</span>
+      </h2>
       <div class="capability-list">
         {
           capabilities.map((item, index) => (
@@ -595,116 +806,19 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
       </div>
     </section>
 
-    <section class="projects-section" id="projects">
-      <div class="projects-heading">
-        <p class="section-kicker" data-reveal data-y="22">Projects</p>
-        <h2 class="section-title gradient-title" data-reveal data-y="36">
-          Real Workflows
-        </h2>
-      </div>
-      <div class="project-stack" data-sticky-stack>
-        {
-          projects.map((project, index) => (
-            <article
-              class="project-card"
-              data-edge-card
-              data-shape-blur-card
-              style={`--card-index:${index}; --card-total:${projects.length};`}
-            >
-              <ShapeBlur
-                className="shape-blur-edge project-shape-blur-edge"
-                shapeSize={1.0}
-                roundness={0.18}
-                borderSize={0.014}
-                circleSize={0.24}
-                circleEdge={0.42}
-              />
-              <header>
-                <strong>{String(index + 1).padStart(2, "0")}</strong>
-                <div>
-                  <span>{project.type}</span>
-                  <h3>{project.name}</h3>
-                  <p>
-                    <span class="lang-en">{project.oneLineEn}</span>
-                    <span class="lang-zh">{project.oneLineZh}</span>
-                  </p>
-                </div>
-                {project.href ? (
-                  <a href={project.href} target="_blank" rel="noreferrer">
-                    {project.cta}
-                  </a>
-                ) : (
-                  <a href={project.articleHref}>{project.cta}</a>
-                )}
-              </header>
-              <div class="project-body">
-                <div class="project-copy">
-                  <p>
-                    <span class="lang-en">{project.textEn}</span>
-                    <span class="lang-zh">{project.textZh}</span>
-                  </p>
-                  <div class="project-tags">
-                    {project.tags.map(tag => (
-                      <span>{tag}</span>
-                    ))}
-                  </div>
-                  <div class="project-links">
-                    {project.articleHref && (
-                      <a href={project.articleHref}>
-                        <span class="lang-en">Article</span>
-                        <span class="lang-zh">相关文章</span>
-                      </a>
-                    )}
-                    {project.href && (
-                      <a href={project.href} target="_blank" rel="noreferrer">
-                        GitHub
-                      </a>
-                    )}
-                  </div>
-                </div>
-                <div class="project-media">
-                  {project.images.map(image => (
-                    <button
-                      class:list={[
-                        "project-media-item",
-                        "media-preview-trigger",
-                        image.fit === "contain" && "is-contain",
-                      ]}
-                      type="button"
-                      data-media-preview
-                      data-preview-src={image.src}
-                      data-preview-title={`${project.name} / ${image.label}`}
-                      aria-label={`Open ${project.name} ${image.label}`}
-                    >
-                      <img
-                        src={image.src}
-                        alt={image.alt ?? `${project.name} ${image.label}`}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
     <section class="articles-section" id="articles">
       <div class="articles-heading">
         <p class="section-kicker" data-reveal data-y="22">Articles</p>
         <h2 class="section-title gradient-title" data-reveal data-y="36">
-          <span class="lang-en">Field Notes</span>
-          <span class="lang-zh">文章笔记</span>
+          <span class="lang-en">Written down</span>
+          <span class="lang-zh">最近写下来的</span>
         </h2>
         <p data-reveal data-y="24" data-delay="90">
           <span class="lang-en"
             >Writing is where experiments become reusable methods.</span
           >
           <span class="lang-zh"
-            >把实践、踩坑和方法写下来，让一次实验变成可复用的经验。</span
+            >方法都是试出来的。把过程和踩过的坑写下来。</span
           >
         </p>
       </div>
@@ -777,66 +891,39 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
       </div>
     </section>
 
-    <section class="resume-section" id="resume">
-      <div data-reveal data-y="28">
-        <p class="section-kicker">Resume</p>
-        <h2 class="gradient-title">
-          <span class="lang-en">Resume</span>
-          <span class="lang-zh">简历</span>
-        </h2>
-        <p>
-          <span class="lang-en"
-            >A compact online view of experience, projects, education, and
-            public contact paths.</span
-          >
-          <span class="lang-zh"
-            >在线查看完整经历、项目、教育和公开联系方式。</span
-          >
-        </p>
-      </div>
-      <div class="resume-actions" data-reveal data-y="24" data-delay="130">
-        <a href={resumeHrefZh}>
-          <span class="lang-en">Chinese Resume</span>
-          <span class="lang-zh">在线中文简历</span>
-        </a>
-        <a href={resumeHrefEn}>
-          <span class="lang-en">English Resume</span>
-          <span class="lang-zh">在线英文简历</span>
-        </a>
-      </div>
-    </section>
 
     <section class="contact-section" id="contact">
-      <p class="section-kicker" data-reveal data-y="22">Contact</p>
       <h2 class="gradient-title" data-reveal data-y="34">
-        Let's Build Useful AI Workflows
+        <span class="lang-en">Let's build something in the AI era.</span>
+        <span class="lang-zh">在 AI 时代，<span class="no-break">一起做点事情</span></span>
       </h2>
-      <p data-reveal data-y="24" data-delay="120">
-        <span class="lang-en"
-          >Open to conversations around AIOps, agent workflows, content
-          automation, and productivity tools.</span
+      <div class="contact-links">
+        <a class="contact-email" href="mailto:mumongwang@gmail.com"
+          >mumongwang@gmail.com</a
         >
-        <span class="lang-zh"
-          >欢迎交流 AIOps、Agent 工作流、内容自动化和效率工具。</span
+        <a class="contact-email" href="mailto:mumong@qq.com">mumong@qq.com</a>
+        <button
+          type="button"
+          class="contact-email contact-wechat"
+          data-copy-text="mumong05"
+          aria-label="复制微信号 mumong05"
         >
-      </p>
-      <div class="contact-links" data-reveal data-y="24" data-delay="220">
-        <a href="mailto:z843425421@gmail.com">Email</a>
+          <span class="wechat-idle">
+            <span class="lang-en">WeChat mumong05</span>
+            <span class="lang-zh">微信 mumong05</span>
+          </span>
+          <span class="wechat-done" aria-live="polite">
+            <span class="lang-en">Copied</span>
+            <span class="lang-zh">已复制微信号</span>
+          </span>
+        </button>
         <a href="https://github.com/mumong" target="_blank" rel="noreferrer"
           >GitHub</a
         >
-        <a
-          href="https://www.linkedin.com/in/mumong/"
-          target="_blank"
-          rel="noreferrer">LinkedIn</a
-        >
         <a href={contactResumeHref}>
           <span class="lang-en">Resume</span>
-          <span class="lang-zh">简历</span>
+          <span class="lang-zh">在线简历</span>
         </a>
-        <a href="https://blog.mumong.cn/" target="_blank" rel="noreferrer"
-          >Domain</a
-        >
       </div>
     </section>
   </main>
@@ -867,70 +954,6 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
     </figure>
   </div>
 
-  <div
-    class="contact-popover"
-    data-contact-panel
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="contact-popover-title"
-    hidden
-  >
-    <button
-      class="contact-popover-backdrop"
-      type="button"
-      data-contact-close
-      aria-label="Close contact panel"></button>
-    <div class="contact-popover-card" data-edge-card data-shape-blur-card>
-      <ShapeBlur
-        className="shape-blur-edge"
-        shapeSize={0.985}
-        roundness={0.36}
-        borderSize={0.026}
-        circleSize={0.36}
-        circleEdge={0.82}
-      />
-      <div class="contact-popover-head">
-        <p class="section-kicker">Contact</p>
-        <button
-          type="button"
-          data-contact-close
-          aria-label="Close contact panel">×</button
-        >
-      </div>
-      <h2 id="contact-popover-title">
-        <span class="lang-en">Start from here.</span>
-        <span class="lang-zh">从这里联系。</span>
-      </h2>
-      <p>
-        <span class="lang-en"
-          >Choose a quick path. No need to scroll to the bottom first.</span
-        >
-        <span class="lang-zh">直接选择联系方式，不用先滑到页面底部。</span>
-      </p>
-      <div class="contact-popover-links">
-        <a href="mailto:z843425421@gmail.com">Email</a>
-        <a href="https://github.com/mumong" target="_blank" rel="noreferrer"
-          >GitHub</a
-        >
-        <a
-          href="https://www.linkedin.com/in/mumong/"
-          target="_blank"
-          rel="noreferrer">LinkedIn</a
-        >
-        <a href={contactResumeHref}>
-          <span class="lang-en">Resume</span>
-          <span class="lang-zh">简历</span>
-        </a>
-        <a href="https://blog.mumong.cn/" target="_blank" rel="noreferrer"
-          >Domain</a
-        >
-      </div>
-      <a class="contact-scroll-link" href="#contact" data-contact-scroll>
-        <span class="lang-en">View full contact section</span>
-        <span class="lang-zh">查看完整联系区</span>
-      </a>
-    </div>
-  </div>
 </div>
 
 <script>
@@ -1044,7 +1067,9 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
     });
   }
 
-  if (root && !reduceMotion) {
+  if (root) {
+    // 动效只在允许动画时开启；灯箱等功能对所有人可用
+    if (!reduceMotion) {
     const revealItems = [...root.querySelectorAll("[data-reveal]")];
     revealItems.forEach(item => {
       const element = item as HTMLElement;
@@ -1066,6 +1091,13 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
       { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
     );
     revealItems.forEach(item => revealObserver.observe(item));
+
+    // 首屏内容进场就播，别等它挤进视口判定线，否则贴底的那行会一直是透明的
+    requestAnimationFrame(() => {
+      root
+        .querySelectorAll(".kinetic-hero .will-reveal")
+        .forEach(el => el.classList.add("is-visible"));
+    });
 
     if (finePointer && !reducedPerformance) {
       root.querySelectorAll("[data-magnet]").forEach(node => {
@@ -1115,6 +1147,26 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
         });
       });
     }
+
+    }
+
+    // 微信号没有可跳转的链接，点一下复制，按钮上给个反馈
+    root.querySelectorAll("[data-copy-text]").forEach(node => {
+      const button = node as HTMLButtonElement;
+      let timer = 0;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copyText ?? "");
+        } catch {
+          return;
+        }
+        button.classList.add("is-copied");
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          button.classList.remove("is-copied");
+        }, 1600);
+      });
+    });
 
     const mediaLightbox = root.querySelector(
       "[data-media-lightbox]"
@@ -2758,7 +2810,8 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
     margin-top: 40px;
   }
 
-  .contact-links a {
+  .contact-links a,
+  .contact-links button {
     border: 1px solid var(--line);
     border-radius: 999px;
     color: var(--soft);
@@ -3185,5 +3238,399 @@ const contactResumeHref = initialLang === "en" ? resumeHrefEn : resumeHrefZh;
     .proof-card:hover {
       transform: none;
     }
+  }
+
+  /* ---- 無門改版新增 ---- */
+  .kinetic-hero .hero-heading {
+    max-width: none;
+    font-size: clamp(2.8rem, 6.2vw, 6.6rem);
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+  }
+
+  .kinetic-hero .hero-kicker {
+    letter-spacing: 0.06em;
+    text-transform: none;
+  }
+
+  .kinetic-hero .hero-subtitle {
+    max-width: 520px;
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .hero-text-link {
+    color: var(--soft);
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 3px;
+    transition: border-color 200ms ease;
+  }
+
+  .hero-text-link:hover {
+    border-color: var(--accent);
+  }
+
+  .projects-lead {
+    max-width: 560px;
+    margin: 18px 0 0;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .project-status {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 2px 10px;
+    border: 1px solid rgb(212 175 106 / 55%);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-style: normal;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+  }
+
+  .project-features {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-features li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .project-features li::before {
+    content: "";
+    position: absolute;
+    top: 0.66em;
+    left: 0;
+    width: 8px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .capability-row > div > span:first-child {
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  .project-media.is-pair {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .project-media.is-pair .project-media-item:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .project-media.is-pair .project-media-item img {
+    object-position: top center;
+  }
+
+  .project-more {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 1320px);
+    margin: clamp(48px, 7vw, 96px) auto 0;
+  }
+
+  .project-more-title {
+    margin: 0 0 24px;
+    color: var(--soft);
+    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+    font-weight: 700;
+  }
+
+  .project-more-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 24px);
+  }
+
+  .project-mini {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: rgb(255 255 255 / 3%);
+    transition:
+      border-color 240ms ease,
+      transform 240ms ease;
+  }
+
+  .project-mini:hover {
+    border-color: rgb(212 175 106 / 45%);
+  }
+
+  .project-mini-media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: #0d1012;
+    cursor: zoom-in;
+  }
+
+  .project-mini-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 600ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .project-mini:hover .project-mini-media img {
+    transform: scale(1.04);
+  }
+
+  .project-mini-body {
+    padding: clamp(18px, 2.4vw, 28px);
+  }
+
+  .project-mini-type {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .project-mini h3 {
+    margin: 10px 0 8px;
+    color: var(--ink);
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  }
+
+  .project-mini p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .project-mini-links {
+    display: flex;
+    gap: 16px;
+    margin-top: 18px;
+    font-size: 0.9rem;
+  }
+
+  .project-mini-links a {
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (max-width: 860px) {
+    .project-more-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .capability-row h3 span,
+  .capability-row p span {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    text-transform: none;
+  }
+
+  .project-media.is-pair {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    height: clamp(320px, 44vw, 540px);
+  }
+
+  .project-media.is-pair .project-media-item {
+    overflow: hidden;
+  }
+
+  .contact-links .contact-email {
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 860px) {
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      margin-left: auto;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      padding: 0;
+    }
+
+    .brand-mark small {
+      display: none;
+    }
+
+    .project-media.is-pair {
+      height: auto;
+      grid-template-rows: auto;
+    }
+  }
+
+  /* 头像两侧标签放到图片外面，不挡脸 */
+  /* 图片本身 translateX(-50%)，可见区域是容器的 [-50%, 50%] */
+  .kinetic-hero .visual-panel-left {
+    top: 10%;
+    left: calc(50% + 14px);
+    right: auto;
+  }
+
+  .kinetic-hero .visual-panel-right {
+    bottom: 10%;
+    left: calc(50% + 14px);
+    right: auto;
+    transform: none;
+  }
+
+  .project-media.is-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    height: clamp(320px, 40vw, 500px);
+  }
+
+  .project-media.is-gallery .project-media-item {
+    grid-column: auto;
+    grid-row: auto;
+    overflow: hidden;
+  }
+
+  .project-media.is-gallery .project-media-item img {
+    object-position: top center;
+  }
+
+  .contact-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .contact-links .contact-email {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-links .contact-wechat {
+    background: transparent;
+    font: inherit;
+    font-weight: 800;
+    cursor: copy;
+  }
+
+  .contact-links .contact-wechat .wechat-done,
+  .contact-links .contact-wechat.is-copied .wechat-idle {
+    display: none;
+  }
+
+  .contact-links .contact-wechat.is-copied .wechat-done {
+    display: inline;
+  }
+
+  .contact-links .contact-wechat.is-copied {
+    border-color: var(--soft);
+    color: var(--ink, #fff);
+  }
+
+  @media (max-width: 860px) {
+    .project-media.is-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      height: auto;
+      aspect-ratio: 4 / 5;
+    }
+  }
+
+  /* 整体字号收一档：标题负责分区，不抢内容 */
+  .kinetic-home .section-title,
+  .kinetic-home .capabilities-section h2,
+  .kinetic-home .articles-section h2,
+  .kinetic-home .contact-section h2 {
+    font-size: clamp(2rem, 3.8vw, 3.4rem);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  .kinetic-home .contact-section h2 {
+    max-width: 18ch;
+    margin-inline: auto;
+  }
+
+  .kinetic-home .kinetic-hero .hero-heading {
+    font-size: clamp(2.4rem, 4.6vw, 4.6rem);
+    line-height: 1.12;
+  }
+
+  .kinetic-home .capability-row > strong,
+  .kinetic-home .project-card header > strong {
+    font-size: clamp(2rem, 3.8vw, 3.4rem);
+    letter-spacing: -0.04em;
+  }
+
+  .kinetic-home .project-card h3 {
+    font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  }
+
+  .kinetic-home .proof-card strong {
+    font-size: clamp(1.8rem, 3vw, 3rem);
+  }
+
+  .kinetic-home .capability-row h3 {
+    font-size: clamp(1.2rem, 1.9vw, 1.7rem);
+  }
+
+  .kinetic-home .capability-row p {
+    font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+  }
+
+  .kinetic-home .article-card h3 {
+    font-size: clamp(1.1rem, 1.45vw, 1.4rem);
+  }
+
+  .kinetic-home .animated-copy {
+    font-size: clamp(1rem, 1.45vw, 1.2rem);
+  }
+
+  .kinetic-home .contact-section > p:not(.section-kicker) {
+    max-width: 640px;
+    margin-inline: auto;
+    font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 860px) {
+    .kinetic-home .kinetic-hero .hero-heading {
+      font-size: clamp(2.1rem, 9.5vw, 2.8rem);
+    }
+
+    .kinetic-home .section-title,
+    .kinetic-home .capabilities-section h2,
+    .kinetic-home .articles-section h2,
+    .kinetic-home .contact-section h2 {
+      font-size: clamp(1.7rem, 7.5vw, 2.2rem);
+    }
+  }
+
+  .no-break {
+    white-space: nowrap;
+  }
+  .kinetic-home .contact-section h2 {
+    text-wrap: pretty;
   }
 </style>

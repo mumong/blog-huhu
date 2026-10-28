@@ -24,7 +24,17 @@ const dateFormatterZh = new Intl.DateTimeFormat("zh-CN", {
     timeZone: SITE.timezone,
 });
 
-const homePosts = sortedPosts.slice(0, 6).map(post => {
+// 首页只放 3 篇非工程师也能读懂的
+const featuredPostIds = [
+  "hermes-ppt-workflow",
+  "aiops-agent-architecture",
+  "getting-started-with-this-blog",
+];
+const featuredPosts = featuredPostIds
+  .map(id => sortedPosts.find(post => post.id === id))
+  .filter(post => post !== undefined);
+
+const homePosts = featuredPosts.map(post => {
   const postEn = englishPostsBySlug.get(post.id);
   const tagZh = post.data.tags?.[0] ?? "notes";
   const tagEn = postEn
@@ -52,8 +62,8 @@ const homePosts = sortedPosts.slice(0, 6).map(post => {
 ---
 
 <Layout
-  title="Mumong Wang | AI Workflow Builder"
-  description="Mumong Wang 的个人首页，展示 Agent 工作流、工具链实践、精选项目、文章和简历入口。"
+  title="無門 | 想到一件事，就让 AI 把它做完"
+  description="無門的 workspace：一个用 AI Agent 把真问题做成能跑、能检查的流程的程序员。这里有做过的项目、方法和文章。"
   lang="zh"
 >
   <MumongKineticHome initialLang="zh" posts={homePosts} />
